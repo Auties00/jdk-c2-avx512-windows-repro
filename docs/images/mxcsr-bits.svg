@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="326" viewBox="0 0 800 326" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328">
+<title>The 16 used bits of MXCSR: the standard value 0x1F80 and the same register with the divide-by-zero exception switched on, 0x1D80</title>
+<rect x="0.5" y="0.5" width="799" height="325" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<path d="M219 44 V38 H285 V44" fill="none" stroke="#6e7781"/>
+<path d="M291 44 V38 H501 V44" fill="none" stroke="#6e7781"/>
+<text x="285" y="30" text-anchor="end">rounding: 00 = nearest</text>
+<text x="396.0" y="30" text-anchor="middle">one bit per error: 1 = no trap</text>
+<text x="198.0" y="63" text-anchor="middle" fill="#59636e">15</text>
+<text x="234.0" y="63" text-anchor="middle" fill="#59636e">14</text>
+<text x="270.0" y="63" text-anchor="middle" fill="#59636e">13</text>
+<text x="306.0" y="63" text-anchor="middle" fill="#59636e">12</text>
+<text x="342.0" y="63" text-anchor="middle" fill="#59636e">11</text>
+<text x="378.0" y="63" text-anchor="middle" fill="#59636e">10</text>
+<text x="414.0" y="63" text-anchor="middle" fill="#59636e">9</text>
+<text x="450.0" y="63" text-anchor="middle" fill="#59636e">8</text>
+<text x="486.0" y="63" text-anchor="middle" fill="#59636e">7</text>
+<text x="522.0" y="63" text-anchor="middle" fill="#59636e">6</text>
+<text x="558.0" y="63" text-anchor="middle" fill="#59636e">5</text>
+<text x="594.0" y="63" text-anchor="middle" fill="#59636e">4</text>
+<text x="630.0" y="63" text-anchor="middle" fill="#59636e">3</text>
+<text x="666.0" y="63" text-anchor="middle" fill="#59636e">2</text>
+<text x="702.0" y="63" text-anchor="middle" fill="#59636e">1</text>
+<text x="738.0" y="63" text-anchor="middle" fill="#59636e">0</text>
+<path d="M414.0 104 V142" fill="none" stroke="#8c959f"/>
+<path d="M414.0 165 V178" fill="none" stroke="#8c959f"/>
+<rect x="180" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="198.0" y="93" text-anchor="middle" font-size="16" fill="#1f2328">0</text>
+<rect x="216" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="234.0" y="93" text-anchor="middle" font-size="16" fill="#1f2328">0</text>
+<rect x="252" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="270.0" y="93" text-anchor="middle" font-size="16" fill="#1f2328">0</text>
+<rect x="288" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="306.0" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="324" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="342.0" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="360" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="378.0" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="396" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="414.0" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="432" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="450.0" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="468" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="486.0" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="504" y="70" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="522.0" y="93" text-anchor="middle" font-size="16" fill="#1f2328">0</text>
+<rect x="540" y="70" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="558.0" y="93" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="576" y="70" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="594.0" y="93" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="612" y="70" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="630.0" y="93" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="648" y="70" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="666.0" y="93" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="684" y="70" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="702.0" y="93" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="720" y="70" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="738.0" y="93" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<path d="M183 108 V114 H321 V108" fill="none" stroke="#afb8c1"/>
+<text x="252.0" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#1f2328">1</text>
+<path d="M327 108 V114 H465 V108" fill="none" stroke="#afb8c1"/>
+<text x="396.0" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#1f2328">F</text>
+<path d="M471 108 V114 H609 V108" fill="none" stroke="#afb8c1"/>
+<text x="540.0" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#1f2328">8</text>
+<path d="M615 108 V114 H753 V108" fill="none" stroke="#afb8c1"/>
+<text x="684.0" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#1f2328">0</text>
+<rect x="180" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="198.0" y="201" text-anchor="middle" font-size="16" fill="#1f2328">0</text>
+<rect x="216" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="234.0" y="201" text-anchor="middle" font-size="16" fill="#1f2328">0</text>
+<rect x="252" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="270.0" y="201" text-anchor="middle" font-size="16" fill="#1f2328">0</text>
+<rect x="288" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="306.0" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="324" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="342.0" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="360" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="378.0" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="432" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="450.0" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="468" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="486.0" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2328">1</text>
+<rect x="504" y="178" width="36" height="34" fill="#ddf4ff" stroke="#0969da"/>
+<text x="522.0" y="201" text-anchor="middle" font-size="16" fill="#1f2328">0</text>
+<rect x="540" y="178" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="558.0" y="201" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="576" y="178" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="594.0" y="201" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="612" y="178" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="630.0" y="201" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="648" y="178" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="666.0" y="201" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="684" y="178" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="702.0" y="201" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="720" y="178" width="36" height="34" fill="#eaeef2" stroke="#8c959f"/>
+<text x="738.0" y="201" text-anchor="middle" font-size="16" fill="#59636e">0</text>
+<rect x="396" y="178" width="36" height="34" fill="#ffebe9" stroke="#cf222e" stroke-width="2.5"/>
+<text x="414.0" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#cf222e">0</text>
+<path d="M183 216 V222 H321 V216" fill="none" stroke="#afb8c1"/>
+<text x="252.0" y="239" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#1f2328">1</text>
+<path d="M327 216 V222 H465 V216" fill="none" stroke="#afb8c1"/>
+<text x="396.0" y="239" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#cf222e">D</text>
+<path d="M471 216 V222 H609 V216" fill="none" stroke="#afb8c1"/>
+<text x="540.0" y="239" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#1f2328">8</text>
+<path d="M615 216 V222 H753 V216" fill="none" stroke="#afb8c1"/>
+<text x="684.0" y="239" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#1f2328">0</text>
+<text x="414.0" y="160" text-anchor="middle" font-weight="700">divide by zero</text>
+<text x="466.0" y="160" fill="#cf222e" font-weight="600">0 = traps</text>
+<text x="20" y="83" font-size="13" font-weight="700">the standard MXCSR</text>
+<text x="20" y="102" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14">0x1F80</text>
+<text x="20" y="122" font-size="13" font-weight="700" fill="#1a7f37">1.0 / 0.0 = infinity</text>
+<text x="20" y="181" font-size="13" font-weight="700">one exception</text>
+<text x="20" y="197" font-size="13" font-weight="700">switched on</text>
+<text x="20" y="216" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14">0x1<tspan fill="#cf222e" font-weight="700">D</tspan>80</text>
+<text x="20" y="236" font-size="13" font-weight="700" fill="#cf222e">1.0 / 0.0 traps</text>
+<path d="M182 260 V267 H537 V260" fill="none" stroke="#0969da" stroke-width="2"/>
+<path d="M543 260 V267 H754 V260" fill="none" stroke="#6e7781" stroke-width="2"/>
+<text x="360.0" y="286" text-anchor="middle" font-size="13" font-weight="600" fill="#0969da">control bits: a function must return them unchanged</text>
+<text x="648.0" y="286" text-anchor="middle" font-size="13" font-weight="600" fill="#59636e">status flags: may change</text>
+<text x="648.0" y="303" text-anchor="middle" fill="#59636e">they record errors that happened</text>
+<text x="20" y="303" fill="#59636e">bits 31-16 are unused</text>
+</svg>

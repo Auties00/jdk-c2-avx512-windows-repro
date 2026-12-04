@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 286" width="800" height="286" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>A masked addition on the eight lanes of two ymm registers: the opmask k1 selects the lanes that receive the sum</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0969da"/></marker></defs>
+<rect x="0.5" y="0.5" width="799" height="285" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="30" font-size="15" font-weight="600">A masked add on ymm registers</text>
+<text x="624.0" y="62" text-anchor="middle" font-size="12" fill="#59636e">0</text>
+<text x="584.0" y="62" text-anchor="middle" font-size="12" fill="#59636e">1</text>
+<text x="544.0" y="62" text-anchor="middle" font-size="12" fill="#59636e">2</text>
+<text x="504.0" y="62" text-anchor="middle" font-size="12" fill="#59636e">3</text>
+<text x="464.0" y="62" text-anchor="middle" font-size="12" fill="#59636e">4</text>
+<text x="424.0" y="62" text-anchor="middle" font-size="12" fill="#59636e">5</text>
+<text x="384.0" y="62" text-anchor="middle" font-size="12" fill="#59636e">6</text>
+<text x="344.0" y="62" text-anchor="middle" font-size="12" fill="#59636e">7</text>
+<text x="310" y="62" text-anchor="end" font-size="12" fill="#59636e">lane</text>
+<rect x="324" y="70" width="320" height="30" fill="#ffffff" stroke="#59636e"/>
+<line x1="364" y1="70" x2="364" y2="100" stroke="#8c959f"/>
+<line x1="404" y1="70" x2="404" y2="100" stroke="#8c959f"/>
+<line x1="444" y1="70" x2="444" y2="100" stroke="#8c959f"/>
+<line x1="484" y1="70" x2="484" y2="100" stroke="#8c959f"/>
+<line x1="524" y1="70" x2="524" y2="100" stroke="#8c959f"/>
+<line x1="564" y1="70" x2="564" y2="100" stroke="#8c959f"/>
+<line x1="604" y1="70" x2="604" y2="100" stroke="#8c959f"/>
+<text x="624.0" y="89.5" text-anchor="middle">1</text>
+<text x="584.0" y="89.5" text-anchor="middle">2</text>
+<text x="544.0" y="89.5" text-anchor="middle">3</text>
+<text x="504.0" y="89.5" text-anchor="middle">4</text>
+<text x="464.0" y="89.5" text-anchor="middle">5</text>
+<text x="424.0" y="89.5" text-anchor="middle">6</text>
+<text x="384.0" y="89.5" text-anchor="middle">7</text>
+<text x="344.0" y="89.5" text-anchor="middle">8</text>
+<text x="310" y="89.5" text-anchor="end">a (ymm0)</text>
+<rect x="324" y="114" width="320" height="30" fill="#ffffff" stroke="#59636e"/>
+<line x1="364" y1="114" x2="364" y2="144" stroke="#8c959f"/>
+<line x1="404" y1="114" x2="404" y2="144" stroke="#8c959f"/>
+<line x1="444" y1="114" x2="444" y2="144" stroke="#8c959f"/>
+<line x1="484" y1="114" x2="484" y2="144" stroke="#8c959f"/>
+<line x1="524" y1="114" x2="524" y2="144" stroke="#8c959f"/>
+<line x1="564" y1="114" x2="564" y2="144" stroke="#8c959f"/>
+<line x1="604" y1="114" x2="604" y2="144" stroke="#8c959f"/>
+<text x="624.0" y="133.5" text-anchor="middle">10</text>
+<text x="584.0" y="133.5" text-anchor="middle">10</text>
+<text x="544.0" y="133.5" text-anchor="middle">10</text>
+<text x="504.0" y="133.5" text-anchor="middle">10</text>
+<text x="464.0" y="133.5" text-anchor="middle">10</text>
+<text x="424.0" y="133.5" text-anchor="middle">10</text>
+<text x="384.0" y="133.5" text-anchor="middle">10</text>
+<text x="344.0" y="133.5" text-anchor="middle">10</text>
+<text x="310" y="133.5" text-anchor="end">b (ymm1)</text>
+<text x="302" y="112" text-anchor="middle" font-size="16">+</text>
+<rect x="604" y="162" width="40" height="20" fill="#0969da"/>
+<text x="624.0" y="176.5" text-anchor="middle" font-size="12" fill="#ffffff">1</text>
+<line x1="624.0" y1="184" x2="624.0" y2="203" stroke="#0969da" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="564" y="162" width="40" height="20" fill="#0969da"/>
+<text x="584.0" y="176.5" text-anchor="middle" font-size="12" fill="#ffffff">1</text>
+<line x1="584.0" y1="184" x2="584.0" y2="203" stroke="#0969da" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="544.0" y="176.5" text-anchor="middle" font-size="12" fill="#59636e">0</text>
+<text x="504.0" y="176.5" text-anchor="middle" font-size="12" fill="#59636e">0</text>
+<rect x="444" y="162" width="40" height="20" fill="#0969da"/>
+<text x="464.0" y="176.5" text-anchor="middle" font-size="12" fill="#ffffff">1</text>
+<line x1="464.0" y1="184" x2="464.0" y2="203" stroke="#0969da" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="424.0" y="176.5" text-anchor="middle" font-size="12" fill="#59636e">0</text>
+<rect x="364" y="162" width="40" height="20" fill="#0969da"/>
+<text x="384.0" y="176.5" text-anchor="middle" font-size="12" fill="#ffffff">1</text>
+<line x1="384.0" y1="184" x2="384.0" y2="203" stroke="#0969da" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="324" y="162" width="40" height="20" fill="#0969da"/>
+<text x="344.0" y="176.5" text-anchor="middle" font-size="12" fill="#ffffff">1</text>
+<line x1="344.0" y1="184" x2="344.0" y2="203" stroke="#0969da" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="364" y1="162" x2="364" y2="182" stroke="#8c959f"/>
+<line x1="404" y1="162" x2="404" y2="182" stroke="#8c959f"/>
+<line x1="444" y1="162" x2="444" y2="182" stroke="#8c959f"/>
+<line x1="484" y1="162" x2="484" y2="182" stroke="#8c959f"/>
+<line x1="524" y1="162" x2="524" y2="182" stroke="#8c959f"/>
+<line x1="564" y1="162" x2="564" y2="182" stroke="#8c959f"/>
+<line x1="604" y1="162" x2="604" y2="182" stroke="#8c959f"/>
+<rect x="324" y="162" width="320" height="20" fill="none" stroke="#59636e"/>
+<text x="310" y="176.5" text-anchor="end">mask (k1), one bit per lane</text>
+<rect x="604" y="206" width="40" height="30" fill="#ddf4ff"/>
+<text x="624.0" y="225.5" text-anchor="middle" font-weight="600" fill="#0969da">11</text>
+<rect x="564" y="206" width="40" height="30" fill="#ddf4ff"/>
+<text x="584.0" y="225.5" text-anchor="middle" font-weight="600" fill="#0969da">12</text>
+<rect x="524" y="206" width="40" height="30" fill="#eaeef2"/>
+<text x="544.0" y="225.5" text-anchor="middle" fill="#59636e">3</text>
+<rect x="484" y="206" width="40" height="30" fill="#eaeef2"/>
+<text x="504.0" y="225.5" text-anchor="middle" fill="#59636e">4</text>
+<rect x="444" y="206" width="40" height="30" fill="#ddf4ff"/>
+<text x="464.0" y="225.5" text-anchor="middle" font-weight="600" fill="#0969da">15</text>
+<rect x="404" y="206" width="40" height="30" fill="#eaeef2"/>
+<text x="424.0" y="225.5" text-anchor="middle" fill="#59636e">6</text>
+<rect x="364" y="206" width="40" height="30" fill="#ddf4ff"/>
+<text x="384.0" y="225.5" text-anchor="middle" font-weight="600" fill="#0969da">17</text>
+<rect x="324" y="206" width="40" height="30" fill="#ddf4ff"/>
+<text x="344.0" y="225.5" text-anchor="middle" font-weight="600" fill="#0969da">18</text>
+<line x1="364" y1="206" x2="364" y2="236" stroke="#8c959f"/>
+<line x1="404" y1="206" x2="404" y2="236" stroke="#8c959f"/>
+<line x1="444" y1="206" x2="444" y2="236" stroke="#8c959f"/>
+<line x1="484" y1="206" x2="484" y2="236" stroke="#8c959f"/>
+<line x1="524" y1="206" x2="524" y2="236" stroke="#8c959f"/>
+<line x1="564" y1="206" x2="564" y2="236" stroke="#8c959f"/>
+<line x1="604" y1="206" x2="604" y2="236" stroke="#8c959f"/>
+<rect x="324" y="206" width="320" height="30" fill="none" stroke="#59636e"/>
+<text x="310" y="225.5" text-anchor="end">result (ymm0)</text>
+<line x1="504.0" y1="237" x2="504.0" y2="248" stroke="#59636e"/>
+<text x="504.0" y="263" text-anchor="middle" font-size="12" fill="#59636e">mask bit 0: lane keeps the value of a</text>
+</svg>

@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 756" width="800" height="756" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0969da"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8c959f"/></marker>
+<marker id="ars" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#cf222e"/></marker>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f6f8fa"/><line x1="0" y1="0" x2="0" y2="6" stroke="#afb8c1" stroke-width="2"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="799" height="755" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="36" font-size="17" font-weight="600">Two copies of the index vector</text>
+<text x="24" y="56" font-size="12.5" fill="#57606a">256-bit version, faulting iteration. Indexes are examples; the last one, 60, is the test&apos;s.</text>
+<rect x="292" y="24" width="14" height="14" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/><text x="312" y="36" font-size="12" fill="#57606a">kept</text>
+<rect x="350" y="24" width="14" height="14" fill="#ffebe9" stroke="#cf222e" stroke-width="1"/><text x="370" y="36" font-size="12" fill="#57606a">zeroed</text>
+<rect x="422" y="24" width="14" height="14" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/><text x="442" y="36" font-size="12" fill="#57606a">read, in bounds</text>
+<rect x="542" y="24" width="14" height="14" fill="#ffffff" stroke="#cf222e" stroke-width="2.5"/><text x="562" y="36" font-size="12" fill="#57606a">read, out of bounds</text>
+<rect x="680" y="24" width="14" height="14" fill="url(#hatch)" stroke="#8c959f" stroke-width="1"/><text x="700" y="36" font-size="12" fill="#57606a">array header</text>
+<text x="28" y="122" text-anchor="middle" font-size="12" fill="#57606a">time</text>
+<line x1="28" y1="130" x2="28" y2="500" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<text x="76" y="92" font-size="14" font-weight="600">copy on the stack</text>
+<text x="468" y="92" font-size="14" font-weight="600">copy in a ymm register <tspan font-weight="400" font-size="12" fill="#57606a">(8 lanes x 32 bits)</tspan></text>
+<text x="364" y="120" text-anchor="end" font-size="12" fill="#57606a">index 60: past the end of the 32-element array</text>
+<line x1="346" y1="124" x2="346" y2="132" stroke="#1f2328" stroke-width="1.2"/>
+<line x1="76" y1="166" x2="76" y2="438" stroke="#afb8c1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="364" y1="166" x2="364" y2="438" stroke="#afb8c1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="220" y="306" text-anchor="middle" font-size="12" fill="#57606a">same memory, unchanged</text>
+<rect x="76" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="94" y="155" text-anchor="middle" font-size="15" font-weight="600">3</text>
+<rect x="112" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="130" y="155" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<rect x="148" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="166" y="155" text-anchor="middle" font-size="15" font-weight="600">4</text>
+<rect x="184" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="202" y="155" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<rect x="220" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="238" y="155" text-anchor="middle" font-size="15" font-weight="600">5</text>
+<rect x="256" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="274" y="155" text-anchor="middle" font-size="15" font-weight="600">9</text>
+<rect x="292" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="310" y="155" text-anchor="middle" font-size="15" font-weight="600">2</text>
+<rect x="328" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="346" y="155" text-anchor="middle" font-size="15" font-weight="600">60</text>
+<rect x="328" y="134" width="36" height="32" fill="none" stroke="#1f2328" stroke-width="2"/>
+<rect x="468" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="486" y="155" text-anchor="middle" font-size="15" font-weight="600">3</text>
+<rect x="504" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="522" y="155" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<rect x="540" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="558" y="155" text-anchor="middle" font-size="15" font-weight="600">4</text>
+<rect x="576" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="594" y="155" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<rect x="612" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="630" y="155" text-anchor="middle" font-size="15" font-weight="600">5</text>
+<rect x="648" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="666" y="155" text-anchor="middle" font-size="15" font-weight="600">9</text>
+<rect x="684" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="702" y="155" text-anchor="middle" font-size="15" font-weight="600">2</text>
+<rect x="720" y="134" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="738" y="155" text-anchor="middle" font-size="15" font-weight="600">60</text>
+<rect x="720" y="134" width="36" height="32" fill="none" stroke="#1f2328" stroke-width="2"/>
+<line x1="368" y1="150" x2="465" y2="150" stroke="#0969da" stroke-width="2" marker-end="url(#ab)"/>
+<text x="416" y="142" text-anchor="middle" font-size="12.5" fill="#0969da">load</text>
+<text x="468" y="181" font-size="12" fill="#57606a">lane 0 (low bits)</text>
+<text x="756" y="181" text-anchor="end" font-size="12" fill="#57606a">lane 7 (high bits)</text>
+<line x1="456" y1="214" x2="776" y2="214" stroke="#cf222e" stroke-width="2"/>
+<path d="M480 188 L471 203 L477 203 L473 214 L485 198 L478 198 z" fill="#cf222e"/>
+<text x="494" y="207" font-weight="700" fill="#cf222e">raw read: page error, resumed</text>
+<text x="540" y="235" text-anchor="middle" font-size="12" fill="#1a7f37">bits 0-127 kept</text>
+<text x="684" y="235" text-anchor="middle" font-size="12" font-weight="600" fill="#cf222e">bits 128-255 zeroed</text>
+<path d="M470 246 v-5 h140 v5" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<path d="M614 246 v-5 h140 v5" fill="none" stroke="#cf222e" stroke-width="1.5"/>
+<rect x="468" y="250" width="36" height="32" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="486" y="271" text-anchor="middle" font-size="15" font-weight="600">3</text>
+<rect x="504" y="250" width="36" height="32" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="522" y="271" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<rect x="540" y="250" width="36" height="32" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="558" y="271" text-anchor="middle" font-size="15" font-weight="600">4</text>
+<rect x="576" y="250" width="36" height="32" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="594" y="271" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<rect x="612" y="250" width="36" height="32" fill="#ffebe9" stroke="#cf222e"/>
+<text x="630" y="271" text-anchor="middle" font-size="15" font-weight="600">0</text>
+<rect x="648" y="250" width="36" height="32" fill="#ffebe9" stroke="#cf222e"/>
+<text x="666" y="271" text-anchor="middle" font-size="15" font-weight="600">0</text>
+<rect x="684" y="250" width="36" height="32" fill="#ffebe9" stroke="#cf222e"/>
+<text x="702" y="271" text-anchor="middle" font-size="15" font-weight="600">0</text>
+<rect x="720" y="250" width="36" height="32" fill="#ffebe9" stroke="#cf222e"/>
+<text x="738" y="271" text-anchor="middle" font-size="15" font-weight="600">0</text>
+<text x="456" y="263" text-anchor="end" font-size="12" fill="#57606a">bounds check</text>
+<text x="456" y="279" text-anchor="end" font-size="12" fill="#57606a">reads this copy</text>
+<line x1="486" y1="285" x2="486" y2="301" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="469" y="305" width="34" height="26" rx="4" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="486" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1a7f37">3&lt;32</text>
+<line x1="522" y1="285" x2="522" y2="301" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="505" y="305" width="34" height="26" rx="4" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="522" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1a7f37">1&lt;32</text>
+<line x1="558" y1="285" x2="558" y2="301" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="541" y="305" width="34" height="26" rx="4" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="558" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1a7f37">4&lt;32</text>
+<line x1="594" y1="285" x2="594" y2="301" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="577" y="305" width="34" height="26" rx="4" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="594" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1a7f37">1&lt;32</text>
+<line x1="630" y1="285" x2="630" y2="301" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="613" y="305" width="34" height="26" rx="4" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
+<text x="630" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#57606a">0&lt;32</text>
+<line x1="666" y1="285" x2="666" y2="301" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="649" y="305" width="34" height="26" rx="4" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
+<text x="666" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#57606a">0&lt;32</text>
+<line x1="702" y1="285" x2="702" y2="301" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="685" y="305" width="34" height="26" rx="4" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
+<text x="702" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#57606a">0&lt;32</text>
+<line x1="738" y1="285" x2="738" y2="301" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="721" y="305" width="34" height="26" rx="4" fill="#ffebe9" stroke="#cf222e" stroke-width="2.5"/>
+<text x="738" y="322" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cf222e">0&lt;32</text>
+<text x="756" y="350" text-anchor="end" font-size="12.5" font-weight="700" fill="#cf222e">lane 7 tests 0, not 60, and passes</text>
+<text x="660" y="371" text-anchor="end" font-size="12" fill="#57606a">should be</text>
+<rect x="666" y="357" width="42" height="20" rx="4" fill="#ffffff" stroke="#8c959f" stroke-dasharray="3 2"/>
+<text x="687" y="371" text-anchor="middle" font-size="11.5" font-weight="600" fill="#57606a">60&lt;32</text>
+<path d="M715 362 l9 10 M724 362 l-9 10" fill="none" stroke="#cf222e" stroke-width="2"/>
+<text x="756" y="371" text-anchor="end" font-size="12" font-weight="600" fill="#cf222e">fails</text>
+<rect x="468" y="388" width="288" height="24" fill="#f6f8fa" stroke="#8c959f" stroke-dasharray="4 3"/>
+<text x="612" y="404" text-anchor="middle" font-size="12.5" fill="#57606a">register reused by 14 other vectors</text>
+<rect x="76" y="438" width="36" height="32" fill="#f6f8fa" stroke="#afb8c1"/>
+<text x="94" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">3</text>
+<rect x="112" y="438" width="36" height="32" fill="#f6f8fa" stroke="#afb8c1"/>
+<text x="130" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">1</text>
+<rect x="148" y="438" width="36" height="32" fill="#f6f8fa" stroke="#afb8c1"/>
+<text x="166" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">4</text>
+<rect x="184" y="438" width="36" height="32" fill="#f6f8fa" stroke="#afb8c1"/>
+<text x="202" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">1</text>
+<rect x="220" y="438" width="36" height="32" fill="#f6f8fa" stroke="#afb8c1"/>
+<text x="238" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">5</text>
+<rect x="256" y="438" width="36" height="32" fill="#f6f8fa" stroke="#afb8c1"/>
+<text x="274" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">9</text>
+<rect x="292" y="438" width="36" height="32" fill="#f6f8fa" stroke="#afb8c1"/>
+<text x="310" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">2</text>
+<rect x="328" y="438" width="36" height="32" fill="#f6f8fa" stroke="#afb8c1"/>
+<text x="346" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">60</text>
+<rect x="328" y="438" width="36" height="32" fill="none" stroke="#8c959f" stroke-width="2"/>
+<rect x="468" y="438" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="486" y="459" text-anchor="middle" font-size="15" font-weight="600">3</text>
+<rect x="504" y="438" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="522" y="459" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<rect x="540" y="438" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="558" y="459" text-anchor="middle" font-size="15" font-weight="600">4</text>
+<rect x="576" y="438" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="594" y="459" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<rect x="612" y="438" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="630" y="459" text-anchor="middle" font-size="15" font-weight="600">5</text>
+<rect x="648" y="438" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="666" y="459" text-anchor="middle" font-size="15" font-weight="600">9</text>
+<rect x="684" y="438" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="702" y="459" text-anchor="middle" font-size="15" font-weight="600">2</text>
+<rect x="720" y="438" width="36" height="32" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="738" y="459" text-anchor="middle" font-size="15" font-weight="600">60</text>
+<rect x="720" y="438" width="36" height="32" fill="none" stroke="#1f2328" stroke-width="2"/>
+<line x1="368" y1="454" x2="465" y2="454" stroke="#0969da" stroke-width="2" marker-end="url(#ab)"/>
+<text x="416" y="428" text-anchor="middle" font-size="12" fill="#0969da">reload for</text>
+<text x="416" y="443" text-anchor="middle" font-size="12" fill="#0969da">the gather</text>
+<rect x="108" y="572" width="30" height="30" fill="url(#hatch)" stroke="#8c959f"/>
+<rect x="138" y="572" width="30" height="30" fill="url(#hatch)" stroke="#8c959f"/>
+<rect x="168" y="572" width="30" height="30" fill="url(#hatch)" stroke="#8c959f"/>
+<rect x="198" y="572" width="30" height="30" fill="url(#hatch)" stroke="#8c959f"/>
+<rect x="228" y="572" width="30" height="30" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="243" y="592" text-anchor="middle" font-size="12">[0]</text>
+<text x="243" y="620" text-anchor="middle" font-size="12" fill="#1f2328">1000</text>
+<rect x="258" y="572" width="30" height="30" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+<text x="273" y="592" text-anchor="middle" font-size="12">[1]</text>
+<rect x="288" y="572" width="30" height="30" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+<text x="303" y="592" text-anchor="middle" font-size="12">[2]</text>
+<rect x="318" y="572" width="30" height="30" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+<text x="333" y="592" text-anchor="middle" font-size="12">[3]</text>
+<rect x="348" y="572" width="30" height="30" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+<text x="363" y="592" text-anchor="middle" font-size="12">[4]</text>
+<rect x="378" y="572" width="30" height="30" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+<text x="393" y="592" text-anchor="middle" font-size="12">[5]</text>
+<text x="416" y="591" text-anchor="middle" font-size="14" fill="#57606a">...</text>
+<rect x="424" y="572" width="30" height="30" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+<text x="439" y="592" text-anchor="middle" font-size="12">[9]</text>
+<text x="462" y="591" text-anchor="middle" font-size="14" fill="#57606a">...</text>
+<rect x="470" y="572" width="30" height="30" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="485" y="592" text-anchor="middle" font-size="12">[31]</text>
+<text x="485" y="620" text-anchor="middle" font-size="12" fill="#1f2328">1031</text>
+<rect x="504" y="572" width="30" height="30" fill="url(#hatch)" stroke="#8c959f"/>
+<rect x="534" y="572" width="30" height="30" fill="url(#hatch)" stroke="#8c959f"/>
+<rect x="564" y="572" width="30" height="30" fill="url(#hatch)" stroke="#8c959f"/>
+<rect x="594" y="572" width="30" height="30" fill="url(#hatch)" stroke="#8c959f"/>
+<rect x="624" y="572" width="30" height="30" fill="#eaeef2" stroke="#8c959f" stroke-width="1"/>
+<text x="639" y="592" text-anchor="middle" font-size="12">[0]</text>
+<text x="639" y="620" text-anchor="middle" font-size="12" fill="#1f2328">2000</text>
+<text x="666" y="591" text-anchor="middle" font-size="14" fill="#57606a">...</text>
+<rect x="678" y="572" width="30" height="30" fill="#eaeef2" stroke="#8c959f" stroke-width="1"/>
+<text x="693" y="592" text-anchor="middle" font-size="12">[23]</text>
+<rect x="708" y="572" width="30" height="30" fill="#ffffff" stroke="#cf222e" stroke-width="2.5"/>
+<text x="723" y="592" text-anchor="middle" font-size="12" font-weight="700" fill="#cf222e">[24]</text>
+<text x="723" y="620" text-anchor="middle" font-size="12" font-weight="700" fill="#cf222e">2024</text>
+<text x="746" y="591" text-anchor="middle" font-size="14" fill="#57606a">...</text>
+<text x="24" y="544" font-size="14" font-weight="600">the arrays in memory</text>
+<text x="100" y="592" text-anchor="end" font-size="12" fill="#57606a">element:</text>
+<text x="100" y="620" text-anchor="end" font-size="12" fill="#57606a">value stored:</text>
+<path d="M470 476 v5 h248 v-5" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<path d="M260 566 v-5 h192 v5" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<path d="M594 481 V514 H356 V559" fill="none" stroke="#8c959f" stroke-width="1.2" marker-end="url(#ag)"/>
+<text x="475" y="507" text-anchor="middle" font-size="12.5" fill="#57606a">lanes 0-6: in bounds</text>
+<line x1="738" y1="473" x2="724" y2="567" stroke="#cf222e" stroke-width="3.5" marker-end="url(#ars)"/>
+<path d="M110 630 v5 h116 v-5" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<text x="168" y="651" text-anchor="middle" font-size="12" fill="#57606a">header</text>
+<path d="M230 630 v5 h268 v-5" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<text x="364" y="651" text-anchor="middle" font-size="12" fill="#57606a">32 elements</text>
+<path d="M506 630 v5 h116 v-5" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<text x="564" y="651" text-anchor="middle" font-size="12" fill="#57606a">header, as wide</text>
+<text x="564" y="666" text-anchor="middle" font-size="12" fill="#57606a">as 4 elements</text>
+<path d="M626 630 v5 h80 v-5" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<text x="666" y="651" text-anchor="middle" font-size="12" fill="#57606a">24 elements</text>
+<path d="M110 676 v5 h388 v-5" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<text x="304" y="698" text-anchor="middle" font-size="12.5" font-weight="600">the 32-element array</text>
+<text x="304" y="714" text-anchor="middle" font-size="12" fill="#57606a">holds 1000 + element number</text>
+<path d="M506 676 v5 h246 v-5" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<text x="629" y="698" text-anchor="middle" font-size="12.5" font-weight="600">the 64-element array, next in memory</text>
+<text x="629" y="714" text-anchor="middle" font-size="12" fill="#57606a">holds 2000 + element number</text>
+<text x="754" y="740" text-anchor="end" font-size="12.5" font-weight="700" fill="#cf222e">32 + 4 + 24 = 60: the gather returns 2024</text>
+</svg>

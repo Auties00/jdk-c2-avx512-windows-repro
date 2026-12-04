@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" width="800" height="318" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>After the page error the masked store must throw. Without the mode the loop does all 256 stores, 128 of them out of bounds; with the mode it stops after 128.</title>
+<rect x="0.5" y="0.5" width="799" height="317" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="20" y="32" font-size="17" font-weight="700">Masked stores done by the loop</text>
+<text x="20" y="51" font-size="12" fill="#59636e">Windows Server 2025, both runs</text>
+
+<line x1="426" y1="60" x2="426" y2="262" stroke="#59636e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M443 58 l-8 12 h6 l-3 10 l10 -14 h-6 l3 -8 z" fill="#1f2328"/>
+<text x="456" y="74" font-weight="700">page error in the mapped-file read</text>
+
+<path d="M428 110 v-6 h254 v6" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="555" y="97" text-anchor="middle" fill="#59636e">from here the bounds check must throw</text>
+
+<text x="20" y="145" font-size="15" font-weight="600">without the mode</text>
+<rect x="170" y="124" width="256" height="32" fill="#1a7f37"/>
+<text x="298" y="145" text-anchor="middle" font-weight="600" fill="#ffffff">128 in bounds</text>
+<rect x="426" y="124" width="256" height="32" fill="#ffcecb" stroke="#cf222e" stroke-width="1.5"/>
+<text x="554" y="145" text-anchor="middle" font-weight="700" fill="#a40e26">128 out of bounds</text>
+<text x="698" y="146" font-size="24" font-weight="700" fill="#cf222e">256</text>
+<text x="746" y="146" fill="#cf222e">stores</text>
+
+<text x="20" y="211" font-size="15" font-weight="600">mode on</text>
+<rect x="170" y="190" width="256" height="32" fill="#1a7f37"/>
+<text x="298" y="211" text-anchor="middle" font-weight="600" fill="#ffffff">128 in bounds</text>
+<rect x="430" y="190.5" width="251.5" height="31" fill="#f6f8fa" stroke="#8c959f" stroke-dasharray="5 4"/>
+<text x="556" y="211" text-anchor="middle" fill="#59636e">never runs</text>
+<rect x="423" y="182" width="6" height="48" rx="1" fill="#116329"/>
+<text x="436" y="244" font-weight="700" fill="#1a7f37">bounds check throws</text>
+<text x="698" y="212" font-size="24" font-weight="700" fill="#1a7f37">128</text>
+<text x="746" y="212" fill="#1a7f37">stores</text>
+
+<line x1="170" y1="262" x2="682" y2="262" stroke="#57606a" stroke-width="1.2"/>
+<line x1="170" y1="262" x2="170" y2="268" stroke="#57606a" stroke-width="1.2"/>
+<line x1="298" y1="262" x2="298" y2="268" stroke="#57606a" stroke-width="1.2"/>
+<line x1="426" y1="262" x2="426" y2="268" stroke="#57606a" stroke-width="1.2"/>
+<line x1="554" y1="262" x2="554" y2="268" stroke="#57606a" stroke-width="1.2"/>
+<line x1="682" y1="262" x2="682" y2="268" stroke="#57606a" stroke-width="1.2"/>
+<text x="170" y="283" font-size="12" text-anchor="middle" fill="#59636e">0</text>
+<text x="298" y="283" font-size="12" text-anchor="middle" fill="#59636e">64</text>
+<text x="426" y="283" font-size="13" text-anchor="middle" font-weight="700">128</text>
+<text x="554" y="283" font-size="12" text-anchor="middle" fill="#59636e">192</text>
+<text x="682" y="283" font-size="12" text-anchor="middle" fill="#59636e">256</text>
+<text x="426" y="303" font-size="12" text-anchor="middle" fill="#59636e">stores done by the loop</text>
+</svg>

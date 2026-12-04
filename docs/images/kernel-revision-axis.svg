@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 462" width="880" height="462" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <title>Kernel revisions of build 26100 for Windows 11 and Windows Server 2025, by class</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#ffebe9"/>
+      <rect width="3" height="6" fill="#cf222e"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="461" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+
+  <text x="20" y="27" font-size="14" font-weight="600">Kernel revision: the number after "26100."</text>
+
+  <!-- legend -->
+  <rect x="20" y="40" width="22" height="14" fill="#cf222e"/>
+  <text x="48" y="52"><tspan font-weight="600">affected</tspan>: loses state</text>
+  <rect x="212" y="40" width="22" height="14" fill="url(#hatch)"/>
+  <text x="240" y="52"><tspan font-weight="600">gated</tspan>: fix behind a switch, loses state while it is off</text>
+  <rect x="598" y="40" width="22" height="14" fill="#1a7f37"/>
+  <text x="626" y="52"><tspan font-weight="600">fixed</tspan>: keeps state</text>
+
+  <!-- overview, revisions 0 to 35,000: x = 120 + v * 0.0154286; axis above the rows -->
+  <g fill="#57606a" text-anchor="middle"><text x="120" y="80">0</text><text x="274.3" y="80">10,000</text><text x="428.6" y="80">20,000</text><text x="582.9" y="80">30,000</text></g>
+  <line x1="120" y1="91" x2="660" y2="91" stroke="#57606a"/>
+  <g stroke="#57606a"><line x1="120" y1="86" x2="120" y2="91"/><line x1="274.3" y1="86" x2="274.3" y2="91"/><line x1="428.6" y1="86" x2="428.6" y2="91"/><line x1="582.9" y1="86" x2="582.9" y2="91"/></g>
+
+  <g font-weight="600"><text x="20" y="115">Windows 11</text><text x="20" y="141">Server 2025</text></g>
+  <rect x="120" y="102" width="540" height="16" fill="#f6f8fa"/>
+  <rect x="120" y="128" width="540" height="16" fill="#f6f8fa"/>
+  <!-- Windows 11 -->
+  <rect x="120" y="102" width="103.8" height="16" fill="#cf222e"/>
+  <rect x="223.8" y="102" width="18.4" height="16" fill="url(#hatch)"/>
+  <rect x="242.2" y="102" width="31.7" height="16" fill="#1a7f37"/>
+  <!-- Server 2025 -->
+  <rect x="146.9" y="128" width="76.9" height="16" fill="#cf222e"/>
+  <rect x="223.8" y="128" width="11.3" height="16" fill="url(#hatch)"/>
+  <line x1="252" y1="136" x2="612" y2="136" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <rect x="368" y="127" width="156" height="18" fill="#f6f8fa"/>
+  <text x="446" y="140.5" text-anchor="middle" fill="#57606a">renumbered, Jan 2026</text>
+  <rect x="617.3" y="128" width="24.6" height="16" fill="url(#hatch)"/>
+  <line x1="646" y1="136" x2="662" y2="136" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="668" y="140.5" fill="#cf222e" font-weight="600">higher number, still gated</text>
+  <!-- the two revisions after the jump -->
+  <g stroke="#1f2328"><line x1="617.3" y1="144" x2="617.3" y2="167"/><line x1="641.9" y1="144" x2="641.9" y2="167"/></g>
+  <text x="612.3" y="167" text-anchor="end" font-weight="600">32230</text>
+  <text x="646.9" y="167"><tspan font-weight="600">33828</tspan><tspan fill="#57606a">, GitHub runners</tspan></text>
+
+  <!-- frame over revisions 0 to 10,000 and link to the zoom -->
+  <rect x="119.25" y="96" width="155.8" height="54" fill="none" stroke="#0969da" stroke-width="1.5"/>
+  <path d="M119.25 150 L119.25 184 L12 222 M275.05 150 L275.05 184 L868 222" fill="none" stroke="#0969da" stroke-width="1"/>
+
+  <!-- zoom, revisions 0 to 10,000: x = 200 + v * 0.063 -->
+  <rect x="12" y="222" width="856" height="202" rx="4" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="24" y="245" font-size="14" font-weight="600" fill="#0969da">Revisions 0 to 10,000</text>
+  <text x="24" y="299.5"><tspan font-weight="600">Windows 11</tspan><tspan fill="#57606a" dx="5">24H2 / 25H2</tspan></text>
+  <text x="24" y="351.5" font-weight="600">Server 2025</text>
+  <rect x="200" y="284" width="630" height="22" fill="#f6f8fa"/>
+  <rect x="200" y="336" width="630" height="22" fill="#f6f8fa"/>
+  <!-- Windows 11 -->
+  <rect x="200" y="284" width="423.7" height="22" fill="#cf222e"/>
+  <rect x="623.7" y="284" width="75.3" height="22" fill="url(#hatch)"/>
+  <rect x="699" y="284" width="129.4" height="22" fill="#1a7f37"/>
+  <!-- Server 2025 -->
+  <rect x="309.7" y="336" width="314" height="22" fill="#cf222e"/>
+  <rect x="623.7" y="336" width="46.4" height="22" fill="url(#hatch)"/>
+  <rect x="670.1" y="336" width="190" height="22" fill="#ffffff"/>
+  <rect x="670.1" y="336" width="159.9" height="22" fill="#f6f8fa"/>
+  <text x="678" y="351.5"><tspan font-weight="600" fill="#cf222e">gated</tspan><tspan fill="#57606a">, jumps to 32230</tspan></text>
+  <line x1="820" y1="347" x2="848" y2="347" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- bar labels -->
+  <g font-weight="600" text-anchor="middle" fill="#ffffff">
+    <text x="412" y="299.5">affected</text>
+    <text x="763.7" y="299.5">fixed</text>
+    <text x="466.7" y="351.5">affected</text>
+  </g>
+  <text x="661.3" y="321" text-anchor="middle" font-weight="600" fill="#cf222e">gated</text>
+  <!-- boundaries -->
+  <line x1="623.7" y1="282" x2="623.7" y2="358" stroke="#ffffff" stroke-width="3"/>
+  <line x1="699" y1="282" x2="699" y2="306" stroke="#ffffff" stroke-width="3"/>
+  <line x1="623.7" y1="279" x2="623.7" y2="358" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="699" y1="279" x2="699" y2="306" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <g font-weight="600" text-anchor="middle"><text x="623.7" y="274">6725</text><text x="699" y="274" fill="#1a7f37">7920</text></g>
+  <line x1="828.4" y1="306" x2="828.4" y2="313" stroke="#1f2328"/>
+  <text x="844" y="327" text-anchor="end"><tspan fill="#57606a">newest examined</tspan><tspan font-weight="600" dx="5">9974</tspan></text>
+  <!-- Server annotations -->
+  <line x1="309.7" y1="358" x2="309.7" y2="365" stroke="#1f2328"/>
+  <text x="295" y="379"><tspan font-weight="600">1742</tspan><tspan fill="#57606a" dx="4">(first release)</tspan></text>
+  <line x1="670.1" y1="358" x2="670.1" y2="365" stroke="#1f2328"/>
+  <text x="655" y="379"><tspan font-weight="600">7462</tspan><tspan fill="#57606a" dx="4">(Dec 2025)</tspan></text>
+  <!-- axis -->
+  <line x1="200" y1="392" x2="830" y2="392" stroke="#57606a"/>
+  <g stroke="#57606a"><line x1="200" y1="392" x2="200" y2="397"/><line x1="326" y1="392" x2="326" y2="397"/><line x1="452" y1="392" x2="452" y2="397"/><line x1="578" y1="392" x2="578" y2="397"/><line x1="704" y1="392" x2="704" y2="397"/><line x1="830" y1="392" x2="830" y2="397"/></g>
+  <g fill="#57606a" text-anchor="middle"><text x="200" y="412">0</text><text x="326" y="412">2,000</text><text x="452" y="412">4,000</text><text x="578" y="412">6,000</text><text x="704" y="412">8,000</text><text x="830" y="412">10,000</text></g>
+
+  <text x="20" y="446" fill="#57606a">Released builds before 26100 are not affected.</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>A safepoint poll that faults: the thread goes through the kernel twice, and the kernel holds its registers from the fault to the resume</title>
+<defs>
+<pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#ffffff"/><rect width="2.5" height="9" fill="#0969da"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="799" height="459" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="290" y="72" width="280" height="304" fill="#ddf4ff" opacity="0.7"/>
+<line x1="290" y1="72" x2="290" y2="346" stroke="#0969da" stroke-width="1" stroke-dasharray="2 4"/>
+<line x1="570" y1="72" x2="570" y2="346" stroke="#0969da" stroke-width="1" stroke-dasharray="2 4"/>
+<g font-weight="600">
+<text x="20" y="124">compiled loop</text>
+<text x="20" y="199">JVM handler / stub</text>
+<text x="20" y="289">kernel</text>
+<text x="20" y="358">the thread's</text>
+<text x="20" y="374">registers</text>
+</g>
+<g stroke="#d0d7de" stroke-width="1">
+<line x1="160" y1="120" x2="776" y2="120"/>
+<line x1="160" y1="195" x2="776" y2="195"/>
+<line x1="160" y1="285" x2="776" y2="285"/>
+<line x1="20" y1="320" x2="776" y2="320"/>
+</g>
+<line x1="20" y1="240" x2="776" y2="240" stroke="#59636e" stroke-width="1.5" stroke-dasharray="9 6"/>
+<g font-size="12" fill="#59636e" text-anchor="end">
+<text x="776" y="232">user mode</text>
+<text x="776" y="256">kernel mode</text>
+</g>
+<circle cx="270" cy="44" r="5" fill="#59636e"/>
+<text x="283" y="48" fill="#59636e">another JVM thread makes the page unreadable</text>
+<line x1="270" y1="50" x2="270" y2="104" stroke="#59636e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M264.5 103 L270 114 L275.5 103 Z" fill="#59636e"/>
+<polyline points="160,120 290,120 290,285 345,285 345,195 500,195 500,285 570,285 570,195 715,195 715,120 764,120" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#0969da">
+<path d="M764 114 L776 120 L764 126 Z"/>
+<path d="M284 160 L290 171 L296 160 Z"/>
+<path d="M339 262 L345 251 L351 262 Z"/>
+<path d="M494 258 L500 269 L506 258 Z"/>
+<path d="M564 222 L570 211 L576 222 Z"/>
+<path d="M709 162 L715 151 L721 162 Z"/>
+</g>
+<g stroke="#0969da" stroke-width="2">
+<line x1="185" y1="112" x2="185" y2="128"/>
+<line x1="215" y1="112" x2="215" y2="128"/>
+<line x1="245" y1="112" x2="245" y2="128"/>
+<line x1="735" y1="112" x2="735" y2="128"/>
+<line x1="757" y1="112" x2="757" y2="128"/>
+</g>
+<circle cx="290" cy="120" r="6.5" fill="#cf222e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="215" y="103" text-anchor="middle">polls</text>
+<text x="746" y="103" text-anchor="middle">polls again</text>
+<text x="302" y="107" fill="#cf222e" font-weight="600">poll faults</text>
+<text x="422" y="184" text-anchor="middle">handler changes resume address</text>
+<text x="491" y="219" text-anchor="end">handler: continue</text>
+<text x="581" y="224" font-weight="700" font-size="14">resume</text>
+<text x="705" y="184" text-anchor="end">stub waits at safepoint</text>
+<rect x="160" y="346" width="130" height="30" fill="#0969da"/>
+<rect x="570" y="346" width="200" height="30" fill="#0969da"/>
+<rect x="291" y="347" width="278" height="28" fill="url(#h)" stroke="#0969da" stroke-width="2"/>
+<rect x="358" y="351" width="144" height="20" rx="4" fill="#ffffff" stroke="#0969da" stroke-width="1"/>
+<text x="430" y="366" text-anchor="middle" font-weight="700">held by the kernel</text>
+<g fill="#ffffff" text-anchor="middle" font-weight="600">
+<text x="225" y="366">in the CPU</text>
+<text x="670" y="366">in the CPU</text>
+</g>
+<g font-size="12" fill="#59636e">
+<text x="298" y="338">saves</text>
+<text x="562" y="338" text-anchor="end">reloads</text>
+</g>
+<line x1="160" y1="416" x2="764" y2="416" stroke="#59636e"/>
+<path d="M764 411 L776 416 L764 421 Z" fill="#59636e"/>
+<text x="776" y="436" text-anchor="end" fill="#59636e" font-size="12">time</text>
+</svg>

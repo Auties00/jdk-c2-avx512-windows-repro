@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="806" viewBox="0 0 800 806" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <title>The thread's stack when an exception is delivered, on an AVX-512 machine</title>
+  <desc>One stack column beside an address axis, higher addresses at the top. The thread's own frames end at rsp. Below rsp, after a hatched gap that makes the area start at a multiple of 64, the XSAVE area, drawn to scale: zmm16-31, all 512 bits (1,024 bytes), zmm0-15 upper halves, bits 256-511 (512 bytes), opmasks k0-k7 (64 bytes), ymm0-15 upper halves, bits 128-255 (256 bytes), all in red, and the 64-byte header, outlined in blue, at the bottom, where the area starts, its lowest address. Two dimension lines start at the header's bottom edge: with AVX-512 the area is 1,920 bytes; with AVX2 only it is 320 bytes, the header and the ymm halves. The first 16 of the header's 64 bytes are two 8-byte fields: XSTATE_BV, the kinds that hold data, and XCOMP_BV, the kinds the area has room for. Directly below the header, in green and drawn shorter than scale, the CONTEXT with rip, rax to r15 and the low 128 bits of xmm0-15. A bracket spans the XSAVE area and the CONTEXT together: the copy; the handler gets a pointer to it. Red: only in the XSAVE area. Blue outline: the header that lists what the area holds. Green: in the CONTEXT, always written.</desc>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="5" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#8c959f" stroke-width="2"/>
+    </pattern>
+    <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="804" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="40" y="38" font-size="17" font-weight="600" fill="#1f2328">The thread's stack when an exception is delivered, on an AVX-512 machine</text>
+
+  <!-- address axis -->
+  <line x1="46" y1="716" x2="46" y2="68" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="58" y="80" font-size="12" fill="#57606a">higher addresses</text>
+  <text x="58" y="714" font-size="12" fill="#57606a">lower addresses</text>
+
+  <!-- the thread's own frames, cut off -->
+  <path d="M350,126 L350,78 L372,70 L394,82 L416,70 L438,82 L460,70 L482,82 L504,70 L526,82 L548,70 L570,78 L570,126 z" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="460" y="110" text-anchor="middle" fill="#1f2328">the thread's own frames</text>
+
+  <!-- rsp marker -->
+  <line x1="224" y1="126" x2="574" y2="126" stroke="#0969da" stroke-width="2.5"/>
+  <text x="224" y="117" font-weight="600" fill="#0969da">rsp at the fault</text>
+
+  <!-- gap that aligns the area -->
+  <rect x="350" y="127.2" width="220" height="8.8" fill="url(#hatch)" stroke="#8c959f" stroke-width="0.8"/>
+  <path d="M572,131.5 L598,112" fill="none" stroke="#8c959f"/>
+  <text x="603" y="106" font-size="12" fill="#57606a">gap, so the area starts</text>
+  <text x="603" y="121" font-size="12" fill="#57606a">at a multiple of 64</text>
+
+  <!-- XSAVE area, 0.25 px per byte -->
+  <rect x="350" y="136" width="220" height="256" fill="#ffc1ba" stroke="#cf222e"/>
+  <text x="460" y="260" text-anchor="middle" font-weight="600" fill="#1f2328">zmm16-31</text>
+  <text x="460" y="278" text-anchor="middle" font-size="12" fill="#57606a">all 512 bits, 1,024 bytes</text>
+
+  <rect x="350" y="392" width="220" height="128" fill="#ffc1ba" stroke="#cf222e"/>
+  <text x="460" y="452" text-anchor="middle" font-weight="600" fill="#1f2328">zmm0-15 upper halves</text>
+  <text x="460" y="470" text-anchor="middle" font-size="12" fill="#57606a">bits 256-511, 512 bytes</text>
+
+  <rect x="350" y="520" width="220" height="16" fill="#ffc1ba" stroke="#cf222e"/>
+  <text x="460" y="532.5" text-anchor="middle" font-size="12" fill="#1f2328">opmasks k0-k7, 64 bytes</text>
+
+  <rect x="350" y="536" width="220" height="64" fill="#ffc1ba" stroke="#cf222e"/>
+  <text x="460" y="565" text-anchor="middle" font-weight="600" fill="#1f2328">ymm0-15 upper halves</text>
+  <text x="460" y="583" text-anchor="middle" font-size="12" fill="#57606a">bits 128-255, 256 bytes</text>
+
+  <!-- CONTEXT, flush under the header, cut to show it is compressed -->
+  <rect x="350" y="616" width="220" height="96" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="460" y="635" text-anchor="middle" font-weight="600" fill="#1f2328">CONTEXT</text>
+  <path d="M349,645 l23,-5 l22,10 l22,-10 l22,10 l22,-10 l22,10 l22,-10 l22,10 l22,-10 l23,5 l0,10 l-23,-5 l-22,10 l-22,-10 l-22,10 l-22,-10 l-22,10 l-22,-10 l-22,10 l-22,-10 l-23,5 z" fill="#ffffff"/>
+  <path d="M350,645 l22,-5 l22,10 l22,-10 l22,10 l22,-10 l22,10 l22,-10 l22,10 l22,-10 l22,5" fill="none" stroke="#1a7f37"/>
+  <path d="M350,655 l22,-5 l22,10 l22,-10 l22,10 l22,-10 l22,10 l22,-10 l22,10 l22,-10 l22,5" fill="none" stroke="#1a7f37"/>
+  <text x="460" y="682" text-anchor="middle" font-size="12" fill="#1f2328"><tspan font-weight="700">rip</tspan>, rax ... r15,</text>
+  <text x="460" y="698" text-anchor="middle" font-size="12" fill="#1f2328">low 128 bits of xmm0-15</text>
+  <text x="338" y="664" text-anchor="end" font-size="12" fill="#57606a">CONTEXT drawn shorter than scale</text>
+
+  <!-- header -->
+  <rect x="350" y="600" width="220" height="16" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="460" y="612.5" text-anchor="middle" font-size="12" font-weight="600" fill="#0969da">header, 64 bytes</text>
+
+  <!-- two whole-area sizes, both measured from the header's bottom edge -->
+  <line x1="102" y1="136" x2="348" y2="136" stroke="#8c959f" stroke-dasharray="2 3"/>
+  <line x1="166" y1="536" x2="348" y2="536" stroke="#8c959f" stroke-dasharray="2 3"/>
+  <line x1="96" y1="136" x2="96" y2="616" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="90" y1="136" x2="102" y2="136" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="108" y="322" font-weight="600" fill="#1f2328">with AVX-512:</text>
+  <text x="108" y="340" fill="#1f2328">1,920 bytes</text>
+  <line x1="160" y1="536" x2="160" y2="616" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="154" y1="536" x2="166" y2="536" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="172" y="562" font-weight="600" fill="#1f2328">AVX2 only:</text>
+  <text x="172" y="580" fill="#1f2328">320 bytes</text>
+  <text x="172" y="597" font-size="12" fill="#57606a">(header + ymm halves)</text>
+  <line x1="90" y1="616" x2="350" y2="616" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="108" y="636" font-size="12" font-weight="600" fill="#1f2328">area starts here (lowest address)</text>
+
+  <!-- zoom into the first 16 bytes of the header -->
+  <path d="M571,600 L606,582 L606,634 L571,616 z" fill="#ddf4ff"/>
+  <path d="M571,600 L606,582 M571,616 L606,634" fill="none" stroke="#0969da" stroke-dasharray="4 3"/>
+  <text x="788" y="546" text-anchor="end" font-size="12" fill="#57606a">first 16 of the header's 64 bytes</text>
+  <line x1="606" y1="572" x2="788" y2="572" stroke="#57606a"/>
+  <line x1="606" y1="566" x2="606" y2="578" stroke="#57606a"/>
+  <line x1="697" y1="566" x2="697" y2="578" stroke="#57606a"/>
+  <line x1="788" y1="566" x2="788" y2="578" stroke="#57606a"/>
+  <text x="606" y="562" text-anchor="middle" font-size="12" fill="#57606a">0</text>
+  <text x="697" y="562" text-anchor="middle" font-size="12" fill="#57606a">8</text>
+  <text x="784" y="562" text-anchor="middle" font-size="12" fill="#57606a">16</text>
+  <rect x="606" y="582" width="91" height="52" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="651.5" y="604" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2328">XSTATE_BV</text>
+  <text x="651.5" y="622" text-anchor="middle" font-size="12" fill="#57606a">bytes 0-7</text>
+  <rect x="697" y="582" width="91" height="52" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="742.5" y="604" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2328">XCOMP_BV</text>
+  <text x="742.5" y="622" text-anchor="middle" font-size="12" fill="#57606a">bytes 8-15</text>
+  <text x="651.5" y="652" text-anchor="middle" font-size="12" fill="#1f2328">kinds that</text>
+  <text x="651.5" y="667" text-anchor="middle" font-size="12" fill="#1f2328">hold data</text>
+  <text x="742.5" y="652" text-anchor="middle" font-size="12" fill="#1f2328">kinds the area</text>
+  <text x="742.5" y="667" text-anchor="middle" font-size="12" fill="#1f2328">has room for</text>
+
+  <!-- the copy: XSAVE area and CONTEXT together -->
+  <path d="M576,136 L584,136 L584,712 L576,712" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="598" y="262" font-size="15" font-weight="600" fill="#1f2328">the copy</text>
+  <text x="598" y="280" font-size="12" fill="#57606a">XSAVE area + CONTEXT</text>
+  <rect x="712" y="316" width="70" height="28" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="747" y="335" text-anchor="middle" fill="#1f2328">handler</text>
+  <line x1="712" y1="330" x2="588" y2="330" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="650" y="350" text-anchor="middle" font-size="12" fill="#1f2328">pointer to the copy</text>
+
+  <!-- legend -->
+  <rect x="40" y="736" width="16" height="12" fill="#ffc1ba" stroke="#cf222e"/>
+  <text x="64" y="747" font-size="12" fill="#1f2328">only in the XSAVE area</text>
+  <rect x="222" y="736" width="16" height="12" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="246" y="747" font-size="12" fill="#1f2328">the header that lists what the area holds</text>
+  <rect x="510" y="736" width="16" height="12" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="534" y="747" font-size="12" fill="#1f2328">in the CONTEXT, always written</text>
+
+  <text x="400" y="784" text-anchor="middle" fill="#57606a">The copy goes into free stack below rsp. The CONTEXT is always written in full.</text>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>The same null check twice: where the record does not list ymm1 the check stays implicit and the lost upper half is never read; where it lists ymm1 the check becomes a test and a jump and the register arrives intact</title>
+<defs>
+<marker id="ag" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#1a7f37"/></marker>
+<marker id="ak" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#59636e"/></marker>
+<marker id="ab" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#0969da"/></marker>
+<marker id="ar" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#cf222e"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="799" height="419" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="28" fill="#59636e">record</text>
+<text x="190" y="28" fill="#59636e">ymm1 at the check</text>
+<text x="568" y="28" fill="#59636e">ymm1 on the null path</text>
+<line x1="16" y1="38.5" x2="784" y2="38.5" stroke="#d0d7de"/>
+<text x="24" y="58" font-size="14" font-weight="700">record does not list ymm1</text>
+<text x="24" y="75" font-size="12" fill="#59636e">check stays implicit</text>
+<text x="34" y="96" font-size="12" fill="#59636e">value</text>
+<text x="126" y="96" text-anchor="middle" font-size="12" fill="#59636e">held in</text>
+<rect x="24" y="102" width="126" height="30" fill="#f6f8fa" stroke="#afb8c1"/>
+<line x1="102" y1="102" x2="102" y2="132" stroke="#afb8c1"/>
+<text x="34" y="121.5">a pointer</text>
+<text x="126" y="121.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">rax</text>
+<rect x="24" y="132" width="126" height="30" fill="#f6f8fa" stroke="#afb8c1"/>
+<line x1="102" y1="132" x2="102" y2="162" stroke="#afb8c1"/>
+<text x="34" y="151.5">an int</text>
+<text x="126" y="151.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">rbx</text>
+<rect x="24" y="162" width="126" height="30" fill="#ffffff" stroke="#afb8c1" stroke-dasharray="4 3"/>
+<text x="87" y="181.5" text-anchor="middle" fill="#59636e">no ymm1 entry</text>
+<text x="190" y="96" font-size="12" fill="#59636e">bit 255</text><text x="398" y="96" text-anchor="end" font-size="12" fill="#59636e">bit 0</text>
+<rect x="294" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="307" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">6</text>
+<rect x="320" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="333" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">1</text>
+<rect x="346" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="359" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">8</text>
+<rect x="372" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="385" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">3</text>
+<rect x="190" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="203" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">7</text>
+<rect x="216" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="229" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">2</text>
+<rect x="242" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="255" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">9</text>
+<rect x="268" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="281" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">4</text>
+<line x1="294" y1="98" x2="294" y2="136" stroke="#1f2328" stroke-width="2.5"/>
+<path d="M298,137 v5 h95 v-5" fill="none" stroke="#59636e"/>
+<text x="346" y="158" text-anchor="middle" fill="#59636e">low 128 bits</text>
+<rect x="672" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="685" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">6</text>
+<rect x="698" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="711" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">1</text>
+<rect x="724" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="737" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">8</text>
+<rect x="750" y="102" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="763" y="122" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">3</text>
+<rect x="568" y="102" width="26" height="30" fill="#ffebe9" stroke="#cf222e"/>
+<text x="581" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#cf222e">0</text>
+<rect x="594" y="102" width="26" height="30" fill="#ffebe9" stroke="#cf222e"/>
+<text x="607" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#cf222e">0</text>
+<rect x="620" y="102" width="26" height="30" fill="#ffebe9" stroke="#cf222e"/>
+<text x="633" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#cf222e">0</text>
+<rect x="646" y="102" width="26" height="30" fill="#ffebe9" stroke="#cf222e"/>
+<text x="659" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#cf222e">0</text>
+<line x1="672" y1="98" x2="672" y2="136" stroke="#1f2328" stroke-width="2.5"/>
+<text x="620" y="96" text-anchor="middle" font-weight="700" fill="#cf222e">lost</text>
+<path d="M572,137 v5 h95 v-5" fill="none" stroke="#59636e"/>
+<text x="620" y="158" text-anchor="middle" fill="#59636e">nobody reads it</text>
+<text x="482" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">mov faults</text>
+<rect x="437" y="144" width="90" height="32" rx="4" fill="#eaeef2" stroke="#8c959f"/>
+<text x="482" y="164.5" text-anchor="middle" fill="#59636e">kernel</text>
+<path d="M404,117 H442 Q460,117 460,135 V142" fill="none" stroke="#59636e" stroke-width="2.5" marker-end="url(#ak)"/>
+<path d="M504,144 V135 Q504,117 522,117 H562" fill="none" stroke="#cf222e" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="16" y1="204.5" x2="784" y2="204.5" stroke="#d0d7de"/>
+<text x="24" y="224" font-size="14" font-weight="700">record lists ymm1</text>
+<text x="24" y="241" font-size="12" fill="#59636e">check becomes test + jump</text>
+<text x="34" y="262" font-size="12" fill="#59636e">value</text>
+<text x="126" y="262" text-anchor="middle" font-size="12" fill="#59636e">held in</text>
+<rect x="24" y="298" width="126" height="30" fill="#f6f8fa" stroke="#afb8c1"/>
+<line x1="102" y1="298" x2="102" y2="328" stroke="#afb8c1"/>
+<text x="34" y="317.5">a pointer</text>
+<text x="126" y="317.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">rax</text>
+<rect x="24" y="328" width="126" height="30" fill="#f6f8fa" stroke="#afb8c1"/>
+<line x1="102" y1="328" x2="102" y2="358" stroke="#afb8c1"/>
+<text x="34" y="347.5">an int</text>
+<text x="126" y="347.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">rbx</text>
+<rect x="24" y="268" width="126" height="30" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<line x1="102" y1="268" x2="102" y2="298" stroke="#0969da"/>
+<text x="34" y="287.5">a vector</text>
+<text x="126" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-weight="700" fill="#0969da">ymm1</text>
+<rect x="294" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="307" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">6</text>
+<rect x="320" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="333" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">1</text>
+<rect x="346" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="359" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">8</text>
+<rect x="372" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="385" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">3</text>
+<rect x="190" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="203" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">7</text>
+<rect x="216" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="229" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">2</text>
+<rect x="242" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="255" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">9</text>
+<rect x="268" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="281" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">4</text>
+<line x1="294" y1="264" x2="294" y2="302" stroke="#1f2328" stroke-width="2.5"/>
+<rect x="672" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="685" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">6</text>
+<rect x="698" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="711" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">1</text>
+<rect x="724" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="737" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">8</text>
+<rect x="750" y="268" width="26" height="30" fill="#f6f8fa" stroke="#59636e"/>
+<text x="763" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">3</text>
+<rect x="568" y="268" width="26" height="30" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="581" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">7</text>
+<rect x="594" y="268" width="26" height="30" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="607" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">2</text>
+<rect x="620" y="268" width="26" height="30" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="633" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">9</text>
+<rect x="646" y="268" width="26" height="30" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="659" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">4</text>
+<line x1="672" y1="264" x2="672" y2="302" stroke="#1f2328" stroke-width="2.5"/>
+<text x="620" y="262" text-anchor="middle" font-weight="700" fill="#1a7f37">kept</text>
+<path d="M572,303 v5 h95 v-5" fill="none" stroke="#0969da"/>
+<text x="632" y="330" fill="#0969da">the interpreter reads it</text>
+<text x="482" y="275" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">jz null_path</text>
+<path d="M404,283 H562" fill="none" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#ag)"/>
+<text x="482" y="304" text-anchor="middle" font-size="12" fill="#59636e">no fault, no kernel</text>
+<path d="M151,283 H170 V346 H620 V311" fill="none" stroke="#0969da" stroke-width="1.5" marker-end="url(#ab)"/>
+<line x1="16" y1="372.5" x2="784" y2="372.5" stroke="#d0d7de"/>
+<text x="400" y="401" text-anchor="middle" fill="#59636e">A lost register only matters if the null path reads it.</text>
+</svg>

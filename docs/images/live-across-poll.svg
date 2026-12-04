@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 478" width="800" height="478" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>Live ranges of three registers across a loop poll: zmm1 is losable and live at the poll, zmm2 is losable but dead there, rax is live there but never lost</title>
+<rect x="0.5" y="0.5" width="799" height="477" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<defs>
+<marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#59636e"/></marker>
+</defs>
+
+<!-- row guides: one per code line, from the code column across every register column -->
+<g stroke="#d0d7de" stroke-width="1">
+<line x1="248" y1="96.5" x2="700" y2="96.5"/>
+<line x1="248" y1="132.5" x2="700" y2="132.5"/>
+<line x1="248" y1="168.5" x2="700" y2="168.5"/>
+<line x1="248" y1="204.5" x2="700" y2="204.5"/>
+<line x1="248" y1="276.5" x2="700" y2="276.5"/>
+<line x1="248" y1="312.5" x2="700" y2="312.5"/>
+<line x1="248" y1="348.5" x2="700" y2="348.5"/>
+</g>
+
+<!-- loop body: one line per cell -->
+<text x="148" y="40" text-anchor="middle" font-weight="600">loop body</text>
+<g fill="#f6f8fa" stroke="#59636e">
+<rect x="48" y="78" width="200" height="36"/>
+<rect x="48" y="114" width="200" height="36"/>
+<rect x="48" y="150" width="200" height="36"/>
+<rect x="48" y="186" width="200" height="36"/>
+<rect x="48" y="258" width="200" height="36"/>
+<rect x="48" y="294" width="200" height="36"/>
+<rect x="48" y="330" width="200" height="36"/>
+</g>
+<rect x="48" y="222" width="200" height="36" fill="#ffffff" stroke="#0969da" stroke-width="2.5"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="13">
+<text x="62" y="101"><tspan font-weight="700">zmm2</tspan> = a[i..i+7]</text>
+<text x="62" y="137"><tspan font-weight="700">zmm1</tspan> = b[i..i+7]</text>
+<text x="62" y="173"><tspan font-weight="700">rax</tspan> = n - i</text>
+<text x="62" y="209">c[i..i+7] = <tspan font-weight="700">zmm2</tspan></text>
+<text x="62" y="245" fill="#0969da" font-weight="700">poll</text>
+<text x="62" y="281">d[i..i+7] = <tspan font-weight="700">zmm1</tspan></text>
+<text x="62" y="317">i = i + 8</text>
+<text x="62" y="353">if <tspan font-weight="700">rax</tspan> &gt; 8: repeat</text>
+</g>
+<!-- back edge -->
+<path d="M48,348 H26 V96 H42" fill="none" stroke="#59636e" marker-end="url(#ah)"/>
+
+<!-- column headers -->
+<g text-anchor="middle">
+<text x="406" y="40" font-weight="600">zmm1</text>
+<text x="406" y="58" fill="#cf222e">losable</text>
+<text x="536" y="40" font-weight="600">zmm2</text>
+<text x="536" y="58" fill="#cf222e">losable</text>
+<text x="666" y="40" font-weight="600">rax</text>
+<text x="666" y="58" fill="#1a7f37">never lost</text>
+</g>
+
+<!-- tracks: the whole loop body; where only the track shows, the register is dead -->
+<g fill="#eaeef2" stroke="#afb8c1" stroke-width="1">
+<rect x="402.5" y="78.5" width="7" height="287" rx="3"/>
+<rect x="532.5" y="78.5" width="7" height="287" rx="3"/>
+<rect x="662.5" y="78.5" width="7" height="287" rx="3"/>
+</g>
+
+<!-- live ranges: from the line that writes to the line that last reads -->
+<rect x="386.5" y="132.5" width="39" height="144" fill="#ffcecb" stroke="#cf222e" stroke-width="1.5"/>
+<rect x="516.5" y="96.5" width="39" height="108" fill="#fff5f4" stroke="#cf222e"/>
+<rect x="646.5" y="168.5" width="39" height="180" fill="#dafbe1" stroke="#1a7f37"/>
+<g stroke="#1f2328" stroke-width="2">
+<line x1="380" y1="132.5" x2="432" y2="132.5"/>
+<line x1="380" y1="276.5" x2="432" y2="276.5"/>
+<line x1="510" y1="96.5" x2="562" y2="96.5"/>
+<line x1="510" y1="204.5" x2="562" y2="204.5"/>
+<line x1="640" y1="168.5" x2="692" y2="168.5"/>
+<line x1="640" y1="348.5" x2="692" y2="348.5"/>
+</g>
+
+<!-- the resume line -->
+<line x1="248" y1="240" x2="776" y2="240" stroke="#0969da" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="254" y="217" width="122" height="18" fill="#ffffff"/>
+<text x="258" y="231" fill="#0969da">a trap resumes here</text>
+
+<!-- markers on the line -->
+<circle cx="406" cy="240" r="7" fill="#cf222e" stroke="#ffffff" stroke-width="2"/>
+<text x="434" y="231" fill="#cf222e" font-weight="600">live</text>
+<circle cx="536" cy="240" r="6" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<text x="564" y="231" fill="#59636e" font-weight="600">dead</text>
+<circle cx="666" cy="240" r="7" fill="#1a7f37" stroke="#ffffff" stroke-width="2"/>
+<text x="694" y="231" fill="#1a7f37" font-weight="600">live, but safe</text>
+
+<!-- verdict for this poll, under the zmm1 column -->
+<line x1="406" y1="366" x2="406" y2="380" stroke="#cf222e" stroke-width="1.5"/>
+<rect x="264.5" y="380.5" width="283" height="28" rx="5" fill="#ffebe9" stroke="#cf222e"/>
+<text x="406" y="399" text-anchor="middle" fill="#cf222e" font-weight="600">losable and live: this poll becomes a branch</text>
+
+<!-- key -->
+<rect x="48.5" y="422.5" width="11" height="14" fill="#ffcecb" stroke="#cf222e"/>
+<rect x="62.5" y="422.5" width="11" height="14" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="84" y="434" fill="#59636e">live: will be read again</text>
+<rect x="264.5" y="426.5" width="26" height="7" rx="3" fill="#eaeef2" stroke="#afb8c1"/>
+<text x="300" y="434" fill="#59636e">dead: nobody reads it</text>
+
+<text x="48" y="460" fill="#59636e">Without a live losable register at the line, the poll keeps trapping.</text>
+</svg>

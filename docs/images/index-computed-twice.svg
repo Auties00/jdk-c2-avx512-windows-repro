@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 384" width="900" height="384" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>An index recomputed from a float that a resumed page error zeroed differs from the index the check against the length saw</title>
+<rect x="0.5" y="0.5" width="899" height="383" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="32" font-size="17" font-weight="700">The index computed twice</text>
+<text x="876" y="32" text-anchor="end" fill="#59636e">example values</text>
+<text x="106" y="58" text-anchor="middle" fill="#59636e">compute</text>
+<rect x="24" y="66" width="164" height="34" rx="3" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="106" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">index = (int) f - 1</text>
+<text x="278" y="58" text-anchor="middle" fill="#59636e">check against length</text>
+<rect x="196" y="66" width="164" height="34" rx="3" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="278" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">0 &lt;= index &lt; length ?</text>
+<text x="450" y="58" text-anchor="middle" font-weight="700" fill="#cf222e">page error, resumed</text>
+<rect x="368" y="66" width="164" height="34" rx="3" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+<path d="M408 71 l-9 14 h7 l-4 11 l11 -15 h-7 l4 -10 z" fill="#cf222e"/>
+<text x="458" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#cf222e" font-weight="600">raw read</text>
+<text x="622" y="58" text-anchor="middle" fill="#59636e">computed again</text>
+<rect x="540" y="66" width="164" height="34" rx="3" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="622" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">index = (int) f - 1</text>
+<text x="794" y="58" text-anchor="middle" fill="#59636e">store</text>
+<rect x="712" y="66" width="164" height="34" rx="3" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="794" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">array[index] = ...</text>
+<path d="M24 112 H836 m-7 -4 l7 4 l-7 4" fill="none" stroke="#57606a" stroke-width="1.2"/>
+<text x="844" y="116" fill="#59636e">time</text>
+<text x="24" y="138" font-weight="700">f, in a losable register (xmm20)</text>
+<rect x="24" y="146" width="426" height="20" fill="#1a7f37"/>
+<text x="237" y="161" text-anchor="middle" fill="#ffffff" font-weight="600">5.0</text>
+<rect x="450" y="146" width="426" height="20" fill="#cf222e"/>
+<text x="663" y="161" text-anchor="middle" fill="#ffffff" font-weight="600">0.0</text>
+<text x="24" y="192" font-weight="700">index</text>
+<rect x="24" y="200" width="336" height="20" fill="#0969da"/>
+<text x="192" y="215" text-anchor="middle" fill="#ffffff" font-weight="600">4</text>
+<rect x="360.5" y="200.5" width="179" height="19" fill="#ffffff" stroke="#8c959f" stroke-dasharray="3 4"/>
+<rect x="540" y="200" width="336" height="20" fill="#cf222e"/>
+<text x="708" y="215" text-anchor="middle" fill="#ffffff" font-weight="600">-1</text>
+<line x1="450" y1="100" x2="450" y2="222" stroke="#cf222e" stroke-width="2"/>
+<path d="M206 233 l4 5 l8 -10" fill="none" stroke="#1a7f37" stroke-width="2.2"/>
+<text x="224" y="240" fill="#1a7f37" font-weight="600">0 &lt;= 4 &lt; 8: passes</text>
+<text x="450" y="240" text-anchor="middle" fill="#59636e">not kept in a register</text>
+<text x="622" y="240" text-anchor="middle" fill="#cf222e" font-weight="600">never checked</text>
+<path d="M794 220 V256 H290 V271" fill="none" stroke="#cf222e" stroke-width="2"/>
+<path d="M284 270 h12 l-6 10 z" fill="#cf222e"/>
+<text x="278" y="275" text-anchor="end" fill="#cf222e" font-weight="600">written outside the array</text>
+<rect x="270" y="282" width="40" height="34" fill="#ff8182" stroke="#cf222e"/>
+<text x="290" y="304" text-anchor="middle" font-weight="600">[-1]</text>
+<rect x="310" y="282" width="40" height="34" fill="#f6f8fa" stroke="#59636e"/>
+<text x="330" y="304" text-anchor="middle">[0]</text>
+<rect x="350" y="282" width="40" height="34" fill="#f6f8fa" stroke="#59636e"/>
+<text x="370" y="304" text-anchor="middle">[1]</text>
+<rect x="390" y="282" width="40" height="34" fill="#f6f8fa" stroke="#59636e"/>
+<text x="410" y="304" text-anchor="middle">[2]</text>
+<rect x="430" y="282" width="40" height="34" fill="#f6f8fa" stroke="#59636e"/>
+<text x="450" y="304" text-anchor="middle">[3]</text>
+<rect x="470" y="282" width="40" height="34" fill="#f6f8fa" stroke="#59636e"/>
+<text x="490" y="304" text-anchor="middle">[4]</text>
+<rect x="510" y="282" width="40" height="34" fill="#f6f8fa" stroke="#59636e"/>
+<text x="530" y="304" text-anchor="middle">[5]</text>
+<rect x="550" y="282" width="40" height="34" fill="#f6f8fa" stroke="#59636e"/>
+<text x="570" y="304" text-anchor="middle">[6]</text>
+<rect x="590" y="282" width="40" height="34" fill="#f6f8fa" stroke="#59636e"/>
+<text x="610" y="304" text-anchor="middle">[7]</text>
+<rect x="470" y="282" width="40" height="34" fill="none" stroke="#1a7f37" stroke-width="2.5"/>
+<line x1="310" y1="276" x2="310" y2="322" stroke="#1f2328" stroke-width="4"/>
+<text x="310" y="338" text-anchor="middle" font-weight="700">start</text>
+<text x="490" y="338" text-anchor="middle" fill="#1a7f37" font-weight="600">checked: 4</text>
+<text x="24" y="364" font-size="15" font-weight="600">The check saw 4; the store used -1.</text>
+</svg>

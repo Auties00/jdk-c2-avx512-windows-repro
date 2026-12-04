@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 444" width="800" height="444" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" fill="#1f2328">
+  <title>Which kernel version a containerized JVM reads and which kernel handles its faults</title>
+  <defs>
+    <marker id="ah-grey" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#57606a"/></marker>
+    <marker id="ah-red" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M1,1 L15,8 L1,15 Z" fill="#cf222e"/></marker>
+    <marker id="ah-green" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M1,1 L15,8 L1,15 Z" fill="#1a7f37"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="799" height="443" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <line x1="400" y1="20" x2="400" y2="428" stroke="#d0d7de"/>
+  <text x="172" y="35" font-size="16" font-weight="700" text-anchor="middle">process isolation</text>
+  <rect x="16" y="50" width="312" height="256" rx="8" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="30" y="70" font-size="13" fill="#57606a">container: Server 2022 image</text>
+  <rect x="28" y="82" width="288" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="172" y="108" font-size="16" font-weight="700" text-anchor="middle">JVM</text>
+  <line x1="44" y1="122" x2="44" y2="209" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah-grey)"/>
+  <text x="54" y="203" font-size="13" fill="#57606a">reads version</text>
+  <path d="M66,136 H78 L84,123 L96,136 H232 a6,6 0 0 1 6,6 V176 a6,6 0 0 1 -6,6 H66 a6,6 0 0 1 -6,-6 V142 a6,6 0 0 1 6,-6 Z" fill="#ffffff" stroke="#cf222e" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="72" y="155" font-size="13" font-weight="700" fill="#cf222e">concludes: build 20348,</text>
+  <text x="72" y="173" font-size="13" font-weight="700" fill="#cf222e">keeps the state</text>
+  <line x1="290" y1="122" x2="290" y2="316" stroke="#cf222e" stroke-width="3.5" marker-end="url(#ah-red)"/>
+  <text x="281" y="203" font-size="13" font-weight="700" fill="#cf222e" text-anchor="end">faults go here</text>
+  <rect x="28" y="212" width="236" height="62" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="40" y="231" font-size="13" font-weight="700">files from the image</text>
+  <path d="M40,243 h8 l5,5 v13 h-13 Z M48,243 v5 h5" fill="#ffffff" stroke="#0969da" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="58" y="257" font-size="13">ntoskrnl.exe</text>
+  <rect x="146" y="240" width="110" height="26" rx="5" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <text x="201" y="258" font-size="15" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">20348.5873</text>
+  <text x="40" y="295" font-size="13" font-style="italic" fill="#6e7781">no kernel inside</text>
+  <rect x="28" y="322" width="288" height="58" rx="6" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="40" y="342" font-size="13" font-weight="700">host kernel: Server 2025</text>
+  <rect x="198" y="348" width="110" height="26" rx="5" fill="#ffffff" stroke="#cf222e" stroke-width="2"/>
+  <text x="253" y="366" font-size="15" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">26100.33828</text>
+  <rect x="40" y="350" width="92" height="22" rx="11" fill="#cf222e"/>
+  <text x="86" y="366" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">loses state</text>
+  <path d="M336,253 H348 V361 H336" fill="none" stroke="#cf222e" stroke-width="2"/>
+  <circle cx="348" cy="307" r="11" fill="#ffffff" stroke="#cf222e" stroke-width="2"/>
+  <path d="M342,304 H354 M342,310 H354" stroke="#cf222e" stroke-width="2" fill="none"/>
+  <line x1="344" y1="314" x2="352" y2="300" stroke="#cf222e" stroke-width="2"/>
+  <text transform="translate(377,307) rotate(-90)" font-size="13" font-weight="700" fill="#cf222e" text-anchor="middle">not the same kernel</text>
+  <text x="572" y="35" font-size="16" font-weight="700" text-anchor="middle">Hyper-V isolation (not tested)</text>
+  <rect x="416" y="50" width="312" height="342" rx="8" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="430" y="70" font-size="13" fill="#57606a">container = small VM, Server 2022 image</text>
+  <rect x="428" y="82" width="288" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="572" y="108" font-size="16" font-weight="700" text-anchor="middle">JVM</text>
+  <line x1="444" y1="122" x2="444" y2="209" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah-grey)"/>
+  <text x="454" y="203" font-size="13" fill="#57606a">reads version</text>
+  <path d="M466,136 H478 L484,123 L496,136 H632 a6,6 0 0 1 6,6 V176 a6,6 0 0 1 -6,6 H466 a6,6 0 0 1 -6,-6 V142 a6,6 0 0 1 6,-6 Z" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="472" y="155" font-size="13" font-weight="700" fill="#1a7f37">concludes: build 20348,</text>
+  <text x="472" y="173" font-size="13" font-weight="700" fill="#1a7f37">keeps the state</text>
+  <line x1="690" y1="122" x2="690" y2="316" stroke="#1a7f37" stroke-width="3.5" marker-end="url(#ah-green)"/>
+  <text x="681" y="203" font-size="13" font-weight="700" fill="#1a7f37" text-anchor="end">faults go here</text>
+  <rect x="428" y="212" width="236" height="62" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="440" y="231" font-size="13" font-weight="700">files from the image</text>
+  <path d="M440,243 h8 l5,5 v13 h-13 Z M448,243 v5 h5" fill="#ffffff" stroke="#0969da" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="458" y="257" font-size="13">ntoskrnl.exe</text>
+  <rect x="546" y="240" width="110" height="26" rx="5" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <text x="601" y="258" font-size="15" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">20348.5873</text>
+  <rect x="428" y="322" width="288" height="58" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="440" y="342" font-size="13" font-weight="700">kernel booted from the image</text>
+  <rect x="598" y="348" width="110" height="26" rx="5" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
+  <text x="653" y="366" font-size="15" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace">build 20348</text>
+  <path d="M736,253 H748 V361 H736" fill="none" stroke="#1a7f37" stroke-width="2"/>
+  <circle cx="748" cy="307" r="11" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
+  <path d="M742,304 H754 M742,310 H754" stroke="#1a7f37" stroke-width="2" fill="none"/>
+  <text transform="translate(777,307) rotate(-90)" font-size="13" font-weight="700" fill="#1a7f37" text-anchor="middle">same kernel</text>
+  <rect x="416" y="402" width="312" height="26" rx="5" fill="#f6f8fa" stroke="#afb8c1"/>
+  <text x="572" y="420" font-size="13" fill="#57606a" text-anchor="middle">host kernel: only runs the VM</text>
+</svg>

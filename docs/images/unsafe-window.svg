@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 392" width="920" height="392" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eaeef2"/><rect width="3" height="8" fill="#8c959f"/></pattern></defs>
+<rect x="0.5" y="0.5" width="919" height="391" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="386" y="60" width="440" height="278" fill="#f6f8fa"/>
+<text x="386" y="26" fill="#cf222e" font-weight="600">page error: handler skips the read</text>
+<text x="386" y="43" fill="#57606a">InternalError marked pending</text>
+<text x="826" y="26" text-anchor="end" fill="#0969da" font-weight="600">next poll or JVM call:</text>
+<text x="826" y="43" text-anchor="end" fill="#0969da" font-weight="600">InternalError thrown</text>
+<path d="M396 77 H496 M716 77 H816" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+<path d="M394 77 l9 -5 v10 z M818 77 l-9 -5 v10 z" fill="#1f2328"/>
+<text x="606" y="82" text-anchor="middle"><tspan font-weight="700">the window</tspan><tspan fill="#57606a" dx="8">code keeps running</tspan></text>
+<text x="24" y="121">loop iterations</text>
+<rect x="251" y="98" width="42" height="36" rx="3" fill="#ffffff" stroke="#8c959f"/>
+<rect x="297" y="98" width="42" height="36" rx="3" fill="#ffffff" stroke="#8c959f"/>
+<rect x="343" y="98" width="42" height="36" rx="3" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+<text x="364" y="113" text-anchor="middle" fill="#cf222e" font-weight="600">raw</text>
+<text x="364" y="128" text-anchor="middle" fill="#cf222e" font-weight="600">read</text>
+<rect x="391" y="98" width="42" height="36" rx="3" fill="#ffffff" stroke="#8c959f"/>
+<rect x="437" y="98" width="42" height="36" rx="3" fill="#ffffff" stroke="#8c959f"/>
+<rect x="483" y="98" width="56" height="36" rx="3" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+<text x="511" y="113" text-anchor="middle" fill="#cf222e" font-weight="600">uses</text>
+<text x="511" y="128" text-anchor="middle" fill="#cf222e" font-weight="600">zero</text>
+<rect x="543" y="98" width="42" height="36" rx="3" fill="#ffffff" stroke="#8c959f"/>
+<path d="M590 138 l8 -44 M598 138 l8 -44 M716 138 l8 -44 M724 138 l8 -44" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<text x="661" y="121" text-anchor="middle" fill="#57606a">~1,000 iterations</text>
+<rect x="737" y="98" width="42" height="36" rx="3" fill="#ffffff" stroke="#8c959f"/>
+<rect x="783" y="98" width="42" height="36" rx="3" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="804" y="121" text-anchor="middle" font-weight="600" fill="#0969da">poll</text>
+<text x="24" y="198">losable register</text>
+<text x="24" y="215" fill="#57606a">zmm upper bits, xmm16-31,</text>
+<text x="24" y="231" fill="#57606a">opmasks; affected kernel</text>
+<rect x="250" y="188" width="136" height="22" fill="#1a7f37"/>
+<text x="318" y="204" text-anchor="middle" fill="#ffffff">value</text>
+<rect x="386" y="188" width="440" height="22" fill="#cf222e"/>
+<text x="661" y="204" text-anchor="middle" font-weight="600" fill="#ffffff">may be zero</text>
+<path d="M511 188 V152" fill="none" stroke="#cf222e" stroke-width="3"/>
+<path d="M511 137 l-9 16 h18 z" fill="#cf222e"/>
+<text x="528" y="158" font-weight="600" fill="#cf222e">a zero used as an address,</text>
+<text x="528" y="175" font-weight="600" fill="#cf222e">or to decide a write</text>
+<text x="24" y="262">general purpose register</text>
+<text x="24" y="279" fill="#57606a">rax ... r15</text>
+<rect x="250" y="252" width="136" height="22" fill="#1a7f37"/>
+<text x="318" y="268" text-anchor="middle" fill="#ffffff">value</text>
+<rect x="386" y="252" width="440" height="22" fill="#1a7f37"/>
+<text x="661" y="268" text-anchor="middle" font-weight="600" fill="#ffffff">value kept</text>
+<text x="24" y="320">result of the failed read</text>
+<line x1="250" y1="326" x2="386" y2="326" stroke="#8c959f" stroke-width="1"/>
+<text x="318" y="319" text-anchor="middle" fill="#57606a">not read yet</text>
+<rect x="386" y="304" width="440" height="22" fill="url(#h)"/>
+<rect x="622" y="306" width="78" height="18" rx="9" fill="#ffffff"/>
+<text x="661" y="320" text-anchor="middle" fill="#57606a">garbage</text>
+<line x1="386" y1="52" x2="386" y2="338" stroke="#cf222e" stroke-width="2"/>
+<circle cx="386" cy="52" r="4" fill="#cf222e"/>
+<line x1="826" y1="52" x2="826" y2="338" stroke="#0969da" stroke-width="2"/>
+<circle cx="826" cy="52" r="4" fill="#0969da"/>
+<path d="M250 352 H866 m-7 -4 l7 4 l-7 4" fill="none" stroke="#57606a" stroke-width="1.2"/>
+<text x="874" y="356" fill="#57606a">time</text>
+<text x="460" y="378" text-anchor="middle" fill="#57606a">In the window, a zeroed register must not send a read or write anywhere it could not have gone before.</text>
+</svg>

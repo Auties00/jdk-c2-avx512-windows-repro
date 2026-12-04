@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 536" width="800" height="536" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>Where the fix loads the standard MXCSR: the first version loaded it after every downcall, after JVMTI agent callbacks and on entry to a Java callback; the final version keeps only the load on entry to the Java callback</title>
+<defs>
+<g id="thread">
+<g font-weight="600">
+<text x="16" y="4">Java code</text>
+<text x="16" y="58">native code</text>
+</g>
+<g stroke="#d0d7de" stroke-width="1">
+<line x1="104" y1="0" x2="782" y2="0"/>
+<line x1="104" y1="54" x2="782" y2="54"/>
+</g>
+<rect x="520" y="-11" width="90" height="22" rx="4" fill="#ddf4ff"/>
+<text x="565" y="-30" font-size="12" font-weight="600" text-anchor="middle">Java callback</text>
+<polyline points="104,0 140,0 140,54 210,54 210,0 290,0 290,54 360,54 360,0 450,0 450,54 520,54 520,0 610,0 610,54 680,54 680,0 770,0" fill="none" stroke="#59636e" stroke-width="2.5" stroke-linejoin="round"/>
+<g fill="#59636e">
+<path d="M770 -5.5 L782 0 L770 5.5 Z"/>
+<path d="M134.5 23 L140 33 L145.5 23 Z"/>
+<path d="M204.5 31 L210 21 L215.5 31 Z"/>
+<path d="M284.5 23 L290 33 L295.5 23 Z"/>
+<path d="M354.5 31 L360 21 L365.5 31 Z"/>
+<path d="M444.5 23 L450 33 L455.5 23 Z"/>
+<path d="M514.5 31 L520 21 L525.5 31 Z"/>
+<path d="M604.5 23 L610 33 L615.5 23 Z"/>
+<path d="M674.5 31 L680 21 L685.5 31 Z"/>
+</g>
+</g>
+<g id="on">
+<rect x="-9" y="-24" width="18" height="48" rx="5" fill="#ddf4ff"/>
+<rect x="-5" y="-20" width="10" height="40" rx="3" fill="#0969da"/>
+</g>
+<g id="off">
+<rect x="-5" y="-20" width="10" height="40" rx="3" fill="#ffffff" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 3"/>
+</g>
+</defs>
+<rect x="0.5" y="0.5" width="799" height="535" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+
+<text x="16" y="32" font-size="15" font-weight="700">first version</text>
+<g font-size="12" fill="#59636e" text-anchor="middle">
+<text x="175" y="60">downcall (JNI or FFM)</text>
+<text x="325" y="60">JVMTI agent callback</text>
+<text x="565" y="60">downcall whose native code calls back into Java</text>
+</g>
+<g fill="none" stroke="#8c959f" stroke-width="1">
+<path d="M140 73 V68 H210 V73"/>
+<path d="M290 73 V68 H360 V73"/>
+<path d="M450 73 V68 H680 V73"/>
+</g>
+<use xlink:href="#thread" href="#thread" y="116"/>
+<use xlink:href="#on" href="#on" x="224" y="116"/>
+<use xlink:href="#on" href="#on" x="374" y="116"/>
+<use xlink:href="#on" href="#on" x="534" y="116"/>
+<use xlink:href="#on" href="#on" x="694" y="116"/>
+<g stroke="#cf222e" stroke-width="1">
+<line x1="224" y1="144" x2="224" y2="192"/>
+<line x1="694" y1="144" x2="694" y2="192"/>
+</g>
+<g font-size="12" font-weight="600" fill="#cf222e" text-anchor="middle">
+<text x="224" y="208">downcall return</text>
+<text x="224" y="224">FFM downcalls +2% to +7%</text>
+<text x="224" y="240">critical ones +7% to +22%</text>
+<text x="694" y="208">downcall return</text>
+</g>
+
+<line x1="16" y1="256" x2="784" y2="256" stroke="#d0d7de" stroke-width="1"/>
+
+<text x="16" y="288" font-size="15" font-weight="700">final version</text>
+<use xlink:href="#thread" href="#thread" y="352"/>
+<use xlink:href="#off" href="#off" x="224" y="352"/>
+<use xlink:href="#off" href="#off" x="374" y="352"/>
+<use xlink:href="#on" href="#on" x="534" y="352"/>
+<use xlink:href="#off" href="#off" x="694" y="352"/>
+<g stroke="#8c959f" stroke-width="1">
+<line x1="224" y1="378" x2="224" y2="428"/>
+<line x1="374" y1="378" x2="374" y2="428"/>
+<line x1="694" y1="378" x2="694" y2="428"/>
+</g>
+<g font-size="12" fill="#59636e" text-anchor="middle">
+<text x="224" y="444">no load</text>
+<text x="374" y="444">no load</text>
+<text x="694" y="444">no load</text>
+</g>
+<line x1="534" y1="380" x2="534" y2="428" stroke="#1a7f37" stroke-width="1"/>
+<g font-size="12" font-weight="600" fill="#1a7f37" text-anchor="middle">
+<text x="534" y="444">kept: 2 to 3 ns of a</text>
+<text x="534" y="460">35 to 60 ns call into Java</text>
+</g>
+
+<line x1="16" y1="476" x2="784" y2="476" stroke="#d0d7de" stroke-width="1"/>
+<rect x="18" y="485" width="8" height="18" rx="2" fill="#0969da"/>
+<text x="34" y="499" font-size="12">loads the standard MXCSR</text>
+<rect x="210" y="485" width="8" height="18" rx="2" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="226" y="499" font-size="12">load removed (as before my change)</text>
+<text x="16" y="522" fill="#59636e">Only a call from native code into Java can legally arrive with an exception switched on.</text>
+</svg>

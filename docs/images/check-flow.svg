@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 782" width="880" height="782" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>A mask crossing a raw access: without the rule for checks, with it, and a masked store with no test first</title>
+<desc>Three stacked bands share one dashed red vertical line, a raw access; left of it is before the access, right of it after. Masks are drawn as 8 bit cells, lane 0 on the left, lane 7 on the right. A small open red circle on the line marks each place where the mask register k1 crosses it and a page error may zero it. A green mask is as computed, a red mask may be zero and reaches a check, a grey mask may be zero and nothing tests it. A blue column on the right, headed checks, holds the anyTrue tests and the calls or returns; outcomes are drawn right of it, a red cross for a wrong one and a green tick for a right one. Without the rule: a compare computes mask register k1 with bits 1 1 0 0 0 0 0 0; the register crosses the line and may come back all zero, then reaches both checks: anyTrue says false although lanes 0 and 1 were set, and a call or return past the edge of the compiled method hands the callee a zeroed mask. With the rule: on the first row, kmov copies the bits to rax, a general purpose register, before the line; they cross unchanged and anyTrue says true. On the second row, k1 itself crosses the line and may be zero; its path stops short of the checks column and reaches no check. On the third row, k1 is saved to a stack slot before the access; after the access, right of the line, it is reloaded from that slot or computed by a second compare, the two sources joining into one arrow, so k1 is made again after the access and the callee past the edge of the compiled method gets the computed mask. Masked store with no test first: k1 crosses the line and afterwards is either kept or zeroed. Kept, the masked store writes lanes 0 and 1 of the array; zeroed, it writes nothing. All eight lanes lie inside the array, before the end of array mark, the cells past the end are not written in either case, and a green line says both stay inside the array.</desc>
+<defs>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+<marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f6f8fa"/><path d="M0,0 V5" stroke="#afb8c1" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0.5" y="0.5" width="879" height="781" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="568.5" y="54.5" width="104" height="430" rx="6" fill="#ddf4ff" stroke="#b6e3ff"/>
+<text x="620" y="46" fill="#0969da" text-anchor="middle" font-weight="600">checks</text>
+<path d="M346,28 V726" fill="none" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="332" y="24.5" fill="#cf222e" text-anchor="end" font-weight="600">raw access</text>
+<circle cx="346" cy="20" r="6" fill="#ffffff" stroke="#cf222e" stroke-width="2.5"/>
+<text x="360" y="24.5" fill="#cf222e" text-anchor="start">page error may zero k1 here</text>
+<text x="334" y="46" fill="#57606a" text-anchor="end">before the access</text>
+<text x="358" y="46" fill="#57606a" text-anchor="start">after the access</text>
+<text x="20" y="82" fill="#1f2328" text-anchor="start" font-weight="600">Without the rule:</text>
+<text x="138" y="82" fill="#57606a" text-anchor="start">checks see a zeroed mask</text>
+<rect x="16" y="141" width="64" height="24" rx="12" fill="#f6f8fa" stroke="#57606a"/>
+<text x="48.0" y="157.5" fill="#1f2328" text-anchor="middle">compare</text>
+<path d="M80,153 H88" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<text x="90" y="137" fill="#57606a"><tspan font-weight="700">k1</tspan> (mask register) computed</text>
+<rect x="90" y="143" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="97.0" y="158" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="104" y="143" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="111.0" y="158" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="118" y="143" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="125.0" y="158" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="132" y="143" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="139.0" y="158" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="146" y="143" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="153.0" y="158" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="160" y="143" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="167.0" y="158" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="174" y="143" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="181.0" y="158" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="188" y="143" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="195.0" y="158" fill="#1f2328" text-anchor="middle">0</text>
+<text x="97" y="179" fill="#57606a" text-anchor="middle">lane 0</text>
+<text x="195" y="179" fill="#57606a" text-anchor="middle">lane 7</text>
+<path d="M202,153 H339" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<path d="M353,153 H420" fill="none" stroke="#cf222e" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="422" y="136" fill="#cf222e"><tspan font-weight="700">k1</tspan> may be zero</text>
+<rect x="422" y="143" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="429.0" y="158" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<rect x="436" y="143" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="443.0" y="158" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<rect x="450" y="143" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="457.0" y="158" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<rect x="464" y="143" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="471.0" y="158" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<rect x="478" y="143" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="485.0" y="158" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<rect x="492" y="143" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="499.0" y="158" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<rect x="506" y="143" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="513.0" y="158" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<rect x="520" y="143" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="527.0" y="158" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<path d="M535,153 H550" fill="none" stroke="#cf222e" stroke-width="1.5"/>
+<path d="M550,153 V116 H574" fill="none" stroke="#cf222e" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M550,153 V190 H574" fill="none" stroke="#cf222e" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M576,116 L620,96 L664,116 L620,136 z" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+<text x="620" y="120.5" fill="#0969da" text-anchor="middle">anyTrue?</text>
+<path d="M664,116 H689" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<circle cx="700" cy="116" r="9" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<path d="M696,112 L704,120 M704,112 L696,120" stroke="#cf222e" stroke-width="2"/>
+<text x="714" y="112.5" fill="#cf222e" text-anchor="start">anyTrue says false;</text>
+<text x="714" y="128.5" fill="#cf222e" text-anchor="start">lanes 0 and 1 were set</text>
+<rect x="576" y="175" width="88" height="30" rx="4" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+<text x="620" y="194.5" fill="#0969da" text-anchor="middle">call / return</text>
+<path d="M678,171 V211" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="680" y="225" fill="#57606a" text-anchor="start">edge of compiled method</text>
+<path d="M664,190 H689" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<circle cx="700" cy="190" r="9" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<path d="M696,186 L704,194 M704,186 L696,194" stroke="#cf222e" stroke-width="2"/>
+<text x="714" y="186.5" fill="#cf222e" text-anchor="start">callee gets a</text>
+<text x="714" y="202.5" fill="#cf222e" text-anchor="start">zeroed mask</text>
+<circle cx="346" cy="153" r="6" fill="#ffffff" stroke="#cf222e" stroke-width="2.5"/>
+<path d="M12,234 H868" fill="none" stroke="#d0d7de" stroke-width="1"/>
+<text x="20" y="258" fill="#1f2328" text-anchor="start" font-weight="600">With the rule:</text>
+<text x="118" y="258" fill="#57606a" text-anchor="start">checks see the computed mask</text>
+<rect x="16" y="344" width="64" height="24" rx="12" fill="#f6f8fa" stroke="#57606a"/>
+<text x="48.0" y="360.5" fill="#1f2328" text-anchor="middle">compare</text>
+<path d="M80,356 H88" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<text x="90" y="340" fill="#57606a"><tspan font-weight="700">k1</tspan> computed</text>
+<rect x="90" y="346" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="97.0" y="361" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="104" y="346" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="111.0" y="361" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="118" y="346" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="125.0" y="361" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="132" y="346" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="139.0" y="361" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="146" y="346" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="153.0" y="361" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="160" y="346" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="167.0" y="361" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="174" y="346" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="181.0" y="361" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="188" y="346" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="195.0" y="361" fill="#1f2328" text-anchor="middle">0</text>
+<path d="M202,356 H216 M216,302 V428" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<path d="M216,302 H230" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<rect x="232" y="290" width="56" height="24" rx="12" fill="#f6f8fa" stroke="#57606a"/>
+<text x="260.0" y="306.5" fill="#1f2328" text-anchor="middle">kmov</text>
+<path d="M288,302 H420" fill="none" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ag)"/>
+<text x="422" y="270" fill="#1a7f37"><tspan font-weight="700">rax</tspan> (general purpose):</text>
+<text x="422" y="286" fill="#1a7f37">copy of k1</text>
+<rect x="422" y="292" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="429.0" y="307" fill="#1a7f37" text-anchor="middle">1</text>
+<rect x="436" y="292" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="443.0" y="307" fill="#1a7f37" text-anchor="middle">1</text>
+<rect x="450" y="292" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="457.0" y="307" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="464" y="292" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="471.0" y="307" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="478" y="292" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="485.0" y="307" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="492" y="292" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="499.0" y="307" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="506" y="292" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="513.0" y="307" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="520" y="292" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="527.0" y="307" fill="#1a7f37" text-anchor="middle">0</text>
+<path d="M534,302 H574" fill="none" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ag)"/>
+<path d="M576,302 L620,282 L664,302 L620,322 z" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+<text x="620" y="306.5" fill="#0969da" text-anchor="middle">anyTrue?</text>
+<path d="M664,302 H689" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<circle cx="700" cy="302" r="9" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<path d="M695.5,302 L699,305.5 L705,298" fill="none" stroke="#1a7f37" stroke-width="2"/>
+<text x="714" y="306.5" fill="#1a7f37" text-anchor="start">anyTrue says true</text>
+<path d="M216,356 H339" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<path d="M353,356 H420" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#al)"/>
+<text x="422" y="340" fill="#6e7781"><tspan font-weight="700">k1</tspan> may be zero</text>
+<rect x="422" y="346" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="429.0" y="361" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="436" y="346" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="443.0" y="361" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="450" y="346" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="457.0" y="361" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="464" y="346" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="471.0" y="361" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="478" y="346" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="485.0" y="361" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="492" y="346" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="499.0" y="361" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="506" y="346" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="513.0" y="361" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="520" y="346" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="527.0" y="361" fill="#6e7781" text-anchor="middle">0</text>
+<path d="M535,356 H542 M542,348 V364" fill="none" stroke="#8c959f" stroke-width="2"/>
+<text x="542" y="385" fill="#6e7781" text-anchor="end">reaches no check</text>
+<circle cx="346" cy="356" r="6" fill="#ffffff" stroke="#cf222e" stroke-width="2.5"/>
+<path d="M216,428 H248" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<text x="233" y="421" fill="#57606a" text-anchor="middle" font-size="12">save</text>
+<rect x="250" y="404" width="60" height="14" fill="#f6f8fa" stroke="#afb8c1"/>
+<rect x="250" y="438" width="60" height="14" fill="#f6f8fa" stroke="#afb8c1"/>
+<rect x="250" y="418" width="60" height="20" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="280" y="432.5" fill="#1a7f37" text-anchor="middle">k1 copy</text>
+<text x="280" y="467" fill="#57606a" text-anchor="middle">stack</text>
+<path d="M310,428 H420" fill="none" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ag)"/>
+<text x="374" y="421" fill="#1a7f37" text-anchor="middle">reload</text>
+<rect x="372" y="460" width="108" height="24" rx="12" fill="#f6f8fa" stroke="#57606a"/>
+<text x="426" y="476.5" fill="#1f2328" text-anchor="middle">compare again</text>
+<path d="M400,460 V433" fill="none" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ag)"/>
+<circle cx="400" cy="428" r="3" fill="#1a7f37"/>
+<text x="408" y="452" fill="#57606a" text-anchor="start" font-style="italic">or</text>
+<text x="422" y="412" fill="#1a7f37"><tspan font-weight="700">k1</tspan> made again</text>
+<rect x="422" y="418" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="429.0" y="433" fill="#1a7f37" text-anchor="middle">1</text>
+<rect x="436" y="418" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="443.0" y="433" fill="#1a7f37" text-anchor="middle">1</text>
+<rect x="450" y="418" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="457.0" y="433" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="464" y="418" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="471.0" y="433" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="478" y="418" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="485.0" y="433" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="492" y="418" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="499.0" y="433" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="506" y="418" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="513.0" y="433" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="520" y="418" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="527.0" y="433" fill="#1a7f37" text-anchor="middle">0</text>
+<path d="M534,428 H574" fill="none" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ag)"/>
+<rect x="576" y="413" width="88" height="30" rx="4" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+<text x="620" y="432.5" fill="#0969da" text-anchor="middle">call / return</text>
+<path d="M678,409 V449" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="680" y="465" fill="#57606a" text-anchor="start">edge of compiled method</text>
+<path d="M664,428 H689" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<circle cx="700" cy="428" r="9" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<path d="M695.5,428 L699,431.5 L705,424" fill="none" stroke="#1a7f37" stroke-width="2"/>
+<text x="714" y="424.5" fill="#1a7f37" text-anchor="start">callee gets the</text>
+<text x="714" y="440.5" fill="#1a7f37" text-anchor="start">computed mask</text>
+<path d="M12,494 H868" fill="none" stroke="#d0d7de" stroke-width="1"/>
+<text x="20" y="518" fill="#1f2328" text-anchor="start" font-weight="600">Masked store, no test first:</text>
+<text x="20" y="537" fill="#57606a" text-anchor="start">a zeroed mask writes less</text>
+<rect x="16" y="618" width="64" height="24" rx="12" fill="#f6f8fa" stroke="#57606a"/>
+<text x="48.0" y="634.5" fill="#1f2328" text-anchor="middle">compare</text>
+<path d="M80,630 H88" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<text x="90" y="614" fill="#57606a"><tspan font-weight="700">k1</tspan> computed</text>
+<rect x="90" y="620" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="97.0" y="635" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="104" y="620" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="111.0" y="635" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="118" y="620" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="125.0" y="635" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="132" y="620" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="139.0" y="635" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="146" y="620" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="153.0" y="635" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="160" y="620" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="167.0" y="635" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="174" y="620" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="181.0" y="635" fill="#1f2328" text-anchor="middle">0</text>
+<rect x="188" y="620" width="14" height="20" fill="#ffffff" stroke="#1f2328" stroke-width="1"/>
+<text x="195.0" y="635" fill="#1f2328" text-anchor="middle">0</text>
+<path d="M202,630 H339" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<path d="M353,630 H424" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<text x="389" y="622" fill="#6e7781" text-anchor="middle">either</text>
+<path d="M436,598 Q430,598 430,606 V622 Q430,630 424,630 Q430,630 430,638 V670 Q430,678 436,678" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="346" cy="630" r="6" fill="#ffffff" stroke="#cf222e" stroke-width="2.5"/>
+<text x="440" y="582" fill="#1a7f37"><tspan font-weight="700">k1</tspan> kept</text>
+<rect x="440" y="588" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="447.0" y="603" fill="#1a7f37" text-anchor="middle">1</text>
+<rect x="454" y="588" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="461.0" y="603" fill="#1a7f37" text-anchor="middle">1</text>
+<rect x="468" y="588" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="475.0" y="603" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="482" y="588" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="489.0" y="603" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="496" y="588" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="503.0" y="603" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="510" y="588" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="517.0" y="603" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="524" y="588" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="531.0" y="603" fill="#1a7f37" text-anchor="middle">0</text>
+<rect x="538" y="588" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="545.0" y="603" fill="#1a7f37" text-anchor="middle">0</text>
+<path d="M553,598 H561" fill="none" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ag)"/>
+<rect x="563" y="586" width="90" height="24" rx="12" fill="#f6f8fa" stroke="#57606a"/>
+<text x="608.0" y="602.5" fill="#1f2328" text-anchor="middle">masked store</text>
+<path d="M653,598 H662" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<rect x="664" y="588" width="13" height="20" fill="#4ac26b" stroke="#1a7f37"/>
+<rect x="677" y="588" width="13" height="20" fill="#4ac26b" stroke="#1a7f37"/>
+<rect x="690" y="588" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="703" y="588" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="716" y="588" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="729" y="588" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="742" y="588" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="755" y="588" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="774" y="588" width="13" height="20" fill="url(#hatch)" stroke="#afb8c1"/>
+<rect x="787" y="588" width="13" height="20" fill="url(#hatch)" stroke="#afb8c1"/>
+<rect x="800" y="588" width="13" height="20" fill="url(#hatch)" stroke="#afb8c1"/>
+<text x="440" y="662" fill="#6e7781"><tspan font-weight="700">k1</tspan> zeroed</text>
+<rect x="440" y="668" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="447.0" y="683" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="454" y="668" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="461.0" y="683" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="468" y="668" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="475.0" y="683" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="482" y="668" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="489.0" y="683" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="496" y="668" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="503.0" y="683" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="510" y="668" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="517.0" y="683" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="524" y="668" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="531.0" y="683" fill="#6e7781" text-anchor="middle">0</text>
+<rect x="538" y="668" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="545.0" y="683" fill="#6e7781" text-anchor="middle">0</text>
+<path d="M553,678 H561" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#al)"/>
+<rect x="563" y="666" width="90" height="24" rx="12" fill="#f6f8fa" stroke="#57606a"/>
+<text x="608.0" y="682.5" fill="#1f2328" text-anchor="middle">masked store</text>
+<path d="M653,678 H662" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ak)"/>
+<rect x="664" y="668" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="677" y="668" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="690" y="668" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="703" y="668" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="716" y="668" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="729" y="668" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="742" y="668" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="755" y="668" width="13" height="20" fill="#ffffff" stroke="#57606a"/>
+<rect x="774" y="668" width="13" height="20" fill="url(#hatch)" stroke="#afb8c1"/>
+<rect x="787" y="668" width="13" height="20" fill="url(#hatch)" stroke="#afb8c1"/>
+<rect x="800" y="668" width="13" height="20" fill="url(#hatch)" stroke="#afb8c1"/>
+<path d="M771,546 V612" fill="none" stroke="#1f2328" stroke-width="3"/>
+<path d="M771,664 V692" fill="none" stroke="#1f2328" stroke-width="3"/>
+<text x="777" y="554" fill="#1f2328" text-anchor="start">end of array</text>
+<path d="M664,568 V563 H768 V568" fill="none" stroke="#57606a" stroke-width="1.2"/>
+<text x="716.0" y="558" fill="#57606a" text-anchor="middle">inside the array</text>
+<text x="664" y="582" fill="#57606a" text-anchor="start">lane 0</text>
+<text x="767" y="582" fill="#57606a" text-anchor="end">lane 7</text>
+<text x="664" y="624" fill="#1a7f37" text-anchor="start">writes lanes 0 and 1</text>
+<text x="664" y="705" fill="#6e7781" text-anchor="start">writes nothing</text>
+<text x="793.5" y="642" fill="#57606a" text-anchor="middle">not written</text>
+<path d="M800,612 V628 M800,648 V664" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="664" y="724" fill="#1a7f37" text-anchor="start" font-weight="600">both stay inside the array</text>
+<path d="M12,736 H868" fill="none" stroke="#d0d7de" stroke-width="1"/>
+<rect x="20" y="748" width="14" height="20" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+<text x="27.0" y="763" fill="#1a7f37" text-anchor="middle">1</text>
+<text x="42" y="762.5" fill="#1a7f37" text-anchor="start">as computed</text>
+<rect x="160" y="748" width="14" height="20" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+<text x="167.0" y="763" fill="#cf222e" text-anchor="middle" font-weight="700">0</text>
+<text x="182" y="762.5" fill="#cf222e" text-anchor="start">may be zero, reaches a check</text>
+<rect x="410" y="748" width="14" height="20" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+<text x="417.0" y="763" fill="#6e7781" text-anchor="middle">0</text>
+<text x="432" y="762.5" fill="#6e7781" text-anchor="start">may be zero, nothing tests it</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+<title>Native code with a floating point exception switched on calls into Java; without the mode the error in Java traps, with it the upcall stub loads the standard MXCSR and gives the caller its own back</title>
+<rect x="0.5" y="0.5" width="799" height="399" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+
+<g stroke="#59636e" stroke-width="1" stroke-dasharray="3 4" opacity="0.7">
+<line x1="330" y1="40" x2="330" y2="368"/>
+<line x1="560" y1="40" x2="560" y2="368"/>
+<line x1="445" y1="138" x2="445" y2="368"/>
+</g>
+
+<g font-weight="600">
+<text x="20" y="74">native code</text>
+<text x="20" y="134">Java code</text>
+</g>
+<text x="20" y="90" font-size="12" fill="#59636e">(a C library)</text>
+<text x="20" y="150" font-size="12" fill="#59636e">(a callback)</text>
+<g stroke="#d0d7de" stroke-width="1">
+<line x1="180" y1="70" x2="770" y2="70"/>
+<line x1="180" y1="130" x2="770" y2="130"/>
+</g>
+<polyline points="180,70 330,70 330,130 560,130 560,70 758,70" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#0969da">
+<path d="M758 64 L770 70 L758 76 Z"/>
+<path d="M324 98 L330 109 L336 98 Z"/>
+<path d="M554 104 L560 93 L566 104 Z"/>
+</g>
+<text x="330" y="34" text-anchor="middle" font-weight="600">upcall</text>
+<text x="560" y="34" text-anchor="middle" font-weight="600">returns</text>
+<path d="M225 62 L233 70 L225 78 L217 70 Z" fill="#59636e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="318" y="96" text-anchor="end" font-size="12" fill="#59636e">makes divide by zero trap</text>
+<rect x="412" y="101" width="66" height="18" fill="#ffffff"/>
+<text x="445" y="115" text-anchor="middle" font-weight="600">1.0 / 0.0</text>
+<circle cx="445" cy="130" r="6" fill="#0969da" stroke="#ffffff" stroke-width="1.5"/>
+
+<text x="20" y="195" font-weight="600">without the mode</text>
+<text x="20" y="211" font-size="12" fill="#59636e">MXCSR: errors that trap</text>
+<rect x="180" y="186" width="45" height="24" fill="#f6f8fa" stroke="#afb8c1"/>
+<rect x="445" y="186" width="325" height="24" fill="#f6f8fa" stroke="#afb8c1"/>
+<rect x="225" y="186" width="220" height="24" fill="#ddf4ff" stroke="#0969da"/>
+<text x="202.5" y="203" text-anchor="middle" font-size="12" fill="#59636e">none</text>
+<text x="335" y="203" text-anchor="middle" font-weight="600">divide by zero</text>
+<text x="607" y="203" text-anchor="middle" font-size="12" fill="#59636e">none</text>
+<circle cx="445" cy="198" r="7" fill="#cf222e" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="262" y="217" width="366" height="37" fill="#ffffff"/>
+<g font-size="12" fill="#cf222e">
+<text x="445" y="231" text-anchor="middle">traps; the handler resets MXCSR and resumes through the kernel</text>
+<text x="445" y="248" text-anchor="middle" font-weight="600">vector state can be lost here</text>
+</g>
+
+<text x="20" y="305" font-weight="600">with the mode</text>
+<text x="20" y="321" font-size="12" fill="#59636e">MXCSR: errors that trap</text>
+<rect x="180" y="296" width="45" height="24" fill="#f6f8fa" stroke="#afb8c1"/>
+<rect x="330" y="296" width="230" height="24" fill="#f6f8fa" stroke="#afb8c1"/>
+<rect x="225" y="296" width="105" height="24" fill="#ddf4ff" stroke="#0969da"/>
+<rect x="560" y="296" width="210" height="24" fill="#ddf4ff" stroke="#0969da"/>
+<text x="202.5" y="313" text-anchor="middle" font-size="12" fill="#59636e">none</text>
+<text x="277.5" y="313" text-anchor="middle" font-weight="600">divide by zero</text>
+<text x="387" y="313" text-anchor="middle" font-size="12" fill="#59636e">none</text>
+<text x="665" y="313" text-anchor="middle" font-weight="600">divide by zero</text>
+<line x1="330" y1="274" x2="330" y2="328" stroke="#0969da" stroke-width="4"/>
+<line x1="560" y1="274" x2="560" y2="328" stroke="#0969da" stroke-width="4"/>
+<circle cx="445" cy="308" r="7" fill="#1a7f37" stroke="#ffffff" stroke-width="1.5"/>
+<g font-size="12" font-weight="600" fill="#0969da">
+<text x="322" y="286" text-anchor="end">standard MXCSR loaded</text>
+<text x="568" y="286" text-anchor="start">caller's MXCSR restored</text>
+</g>
+<rect x="388" y="330" width="114" height="20" fill="#ffffff"/>
+<text x="445" y="345" text-anchor="middle" font-size="12" font-weight="600" fill="#1a7f37">infinity, no trap</text>
+
+<line x1="180" y1="368" x2="760" y2="368" stroke="#59636e" stroke-width="1"/>
+<path d="M760 363 L770 368 L760 373 Z" fill="#59636e"/>
+<text x="770" y="386" text-anchor="end" font-size="12" fill="#59636e">time</text>
+</svg>
